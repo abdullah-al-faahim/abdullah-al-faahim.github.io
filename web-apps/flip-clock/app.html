@@ -1,0 +1,137 @@
+    <div class="sw" id="fc" data-theme="dark" data-mode="clock">
+      <div class="sw-head">
+        <a class="sw-back" href="/apps/">&#8592; All apps</a>
+        <h1>Flip Clock</h1>
+        <p class="sw-sub">A free online flip clock with a stopwatch, timer, study timer, countdown and alarm. Pick a mode below.</p>
+      </div>
+
+      <div class="fc-tabs" role="tablist" aria-label="Mode" id="fcTabs">
+        <button type="button" role="tab" data-mode="clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Clock</span></button>
+        <button type="button" role="tab" data-mode="study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg><span>Study</span></button>
+        <button type="button" role="tab" data-mode="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M9.5 3h5M12 3v3M18.5 6.5l1.2-1.2"/></svg><span>Timer</span></button>
+        <button type="button" role="tab" data-mode="stopwatch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6l.7-3h4.6l.7 3M9 18l.7 3h4.6l.7-3M12 10v3l1.5 1"/></svg><span>Stopwatch</span></button>
+        <button type="button" role="tab" data-mode="countdown"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15h6"/></svg><span>Countdown</span></button>
+        <button type="button" role="tab" data-mode="alarm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 1.5M4 6l3-2.5M20 6l-3-2.5"/></svg><span>Alarm</span></button>
+      </div>
+
+      <div class="sw-stage" id="swStage">
+        <div class="sw-bar">
+          <div class="sw-themes" role="radiogroup" aria-label="Theme">
+            <button type="button" role="radio" data-theme="dark" aria-checked="true" title="Dark"><i></i><span>Dark</span></button>
+            <button type="button" role="radio" data-theme="light" aria-checked="false" title="Light"><i></i><span>Light</span></button>
+            <button type="button" role="radio" data-theme="midnight" aria-checked="false" title="Midnight"><i></i><span>Midnight</span></button>
+            <button type="button" role="radio" data-theme="sand" aria-checked="false" title="Sand"><i></i><span>Sand</span></button>
+          </div>
+          <div class="fc-bar-r">
+            <button type="button" class="fc-h24" id="fcH24" data-for="clock alarm" aria-pressed="false" title="Switch 12 / 24 hour">12h</button>
+            <button type="button" class="sw-ic" id="swFs" aria-label="Full screen" title="Full screen (F)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="fc-types" id="fcTypes" role="radiogroup" aria-label="Session type" data-for="study">
+          <button type="button" role="radio" data-type="work" aria-checked="true">Work</button>
+          <button type="button" role="radio" data-type="short" aria-checked="false">Short break</button>
+          <button type="button" role="radio" data-type="long" aria-checked="false">Long break</button>
+        </div>
+        <p class="fc-label" id="fcLabel" aria-live="polite"></p>
+        <div class="sw-clock" id="fcClock" role="timer" aria-label="Time"></div>
+
+        <div class="sw-ctl" id="fcCtl">
+          <button type="button" class="sw-btn sw-ghost" id="fcSec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Reset</span></button>
+          <button type="button" class="sw-btn sw-main" id="fcGo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"></svg><span>Start</span></button>
+          <button type="button" class="sw-btn sw-ghost" id="fcSkip" data-for="study"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5l9 7-9 7zM17 5v14h2V5z"/></svg><span>Skip</span></button>
+        </div>
+        <p class="sw-keys" id="fcKeys"></p>
+      </div>
+
+      <div class="fc-below">
+        <!-- Stopwatch: laps -->
+        <section class="sw-laps" id="swLaps" data-for="stopwatch" aria-labelledby="swLapsT" hidden>
+          <div class="sw-laps-h"><h2 id="swLapsT">Laps</h2><button type="button" class="sw-copy" id="swCopy">Copy laps</button></div>
+          <table>
+            <thead><tr><th scope="col">Lap</th><th scope="col">Lap time</th><th scope="col">Total time</th></tr></thead>
+            <tbody id="swBody"></tbody>
+          </table>
+        </section>
+
+        <!-- Timer: presets and the time to count down from -->
+        <section class="fc-card" data-for="timer" aria-labelledby="tmT">
+          <h2 id="tmT">Set the timer</h2>
+          <div class="fc-chips" id="tmPresets"></div>
+          <div class="fc-fields">
+            <label>Hours<input type="number" id="tmH" min="0" max="99" value="0" inputmode="numeric"></label>
+            <label>Minutes<input type="number" id="tmM" min="0" max="59" value="5" inputmode="numeric"></label>
+            <label>Seconds<input type="number" id="tmS" min="0" max="59" value="0" inputmode="numeric"></label>
+          </div>
+        </section>
+
+        <!-- Study: lengths, tasks, progress -->
+        <section class="fc-card" data-for="study" aria-labelledby="stSetT">
+          <h2 id="stSetT">Session lengths</h2>
+          <div class="fc-fields">
+            <label>Work (min)<input type="number" id="stWork" min="1" max="180" value="25" inputmode="numeric"></label>
+            <label>Short break<input type="number" id="stShort" min="1" max="60" value="5" inputmode="numeric"></label>
+            <label>Long break<input type="number" id="stLong" min="1" max="90" value="15" inputmode="numeric"></label>
+          </div>
+        </section>
+        <section class="fc-card" data-for="study" aria-labelledby="stTaskT">
+          <div class="fc-card-h"><h2 id="stTaskT">Tasks</h2><button type="button" class="sw-copy" id="stClear">Clear completed</button></div>
+          <form class="fc-add" id="stForm">
+            <input type="text" id="stTask" placeholder="What are you studying?" maxlength="80" aria-label="Task name" required>
+            <label class="fc-est">Sessions<input type="number" id="stEst" min="1" max="20" value="1" inputmode="numeric"></label>
+            <button type="submit" class="sw-copy fc-fill">Add task</button>
+          </form>
+          <ul class="fc-list" id="stList"></ul>
+          <p class="fc-empty" id="stEmpty">No tasks yet. Add one and each finished work session counts towards the first open task.</p>
+        </section>
+        <section class="fc-card" data-for="study" aria-labelledby="stProgT">
+          <div class="fc-card-h"><h2 id="stProgT">Progress</h2><button type="button" class="sw-copy" id="stReset">Clear history</button></div>
+          <p class="fc-today" id="stToday"></p>
+          <div class="fc-bars" id="stBars" aria-label="Focus minutes in the last 7 days"></div>
+          <p class="fc-note">Saved only in this browser.</p>
+        </section>
+
+        <!-- Countdown -->
+        <section class="fc-card" data-for="countdown" aria-labelledby="cdT">
+          <h2 id="cdT">Create a countdown</h2>
+          <form class="fc-fields wide" id="cdForm">
+            <label>Date<input type="date" id="cdDate" required></label>
+            <label>Time<input type="time" id="cdTime" value="00:00" required></label>
+            <label class="grow">Name<input type="text" id="cdName" maxlength="60" placeholder="My big day"></label>
+            <button type="submit" class="sw-copy fc-fill">Set countdown</button>
+          </form>
+          <h3 class="fc-sub">Presets</h3>
+          <div class="fc-chips" id="cdPresets"></div>
+        </section>
+
+        <!-- Alarm -->
+        <section class="fc-card" data-for="alarm" aria-labelledby="alT">
+          <h2 id="alT">Set a new alarm</h2>
+          <form class="fc-fields wide" id="alForm">
+            <label>Hour<select id="alH"></select></label>
+            <label>Minute<select id="alM"></select></label>
+            <label class="ap">AM / PM<select id="alP"><option>AM</option><option>PM</option></select></label>
+            <label class="grow">Label<input type="text" id="alLabel" maxlength="40" placeholder="Wake up"></label>
+          </form>
+          <div class="fc-days" id="alDays" role="group" aria-label="Repeat on"></div>
+          <button type="button" class="sw-copy fc-fill" id="alAdd">Add alarm</button>
+          <p class="fc-note">No days chosen means it rings once. Alarms ring only while this page is open.</p>
+        </section>
+        <section class="fc-card" data-for="alarm" aria-labelledby="alLT">
+          <h2 id="alLT">Alarms</h2>
+          <ul class="fc-list" id="alList"></ul>
+          <p class="fc-empty" id="alEmpty">No alarms yet.</p>
+        </section>
+      </div>
+
+      <div class="fc-ring" id="fcRing" role="alertdialog" aria-modal="true" aria-labelledby="ringT" hidden>
+        <div class="fc-ring-box">
+          <div class="fc-bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></svg></div>
+          <h3 id="ringT"></h3>
+          <p id="ringP"></p>
+          <div class="fc-ring-b"><button type="button" class="sw-btn sw-main" id="ringOk">OK</button><button type="button" class="sw-btn sw-ghost" id="ringAlt"></button></div>
+        </div>
+      </div>
+    </div>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Event registration · Abdullah Al Fahim</title>
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://abdullahalfahim.bd/events/" />
+  <link rel="icon" href="/favicon.svg?v=g" type="image/svg+xml" />
+  <link rel="preload" href="/assets/fonts/sora.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="/showcase/showcase.css?v=12b3534c" />
+  <link rel="stylesheet" href="/events/events.css?v=d47c2e66" />
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+</head>
+<body class="ev-embed-page">
+  <main class="ev-embed-wrap">
+    <div class="ev-pick" hidden>
+      <label for="evPick">Choose an event</label>
+      <select id="evPick"><option value="">Select…</option><option value="video-editing-with-ai">Video Editing with AI · 12 Jan</option></select>
+    </div>
+    <p class="ev-none-open" hidden>There is no event open for registration right now.</p>
+<form class="ev-form" data-event="video-editing-with-ai" data-endpoint="https://script.google.com/macros/s/AKfycbxnNUlZmuTSw_UC-P6NwjmOIrMwaecBCln59KAoylqlQpfQgEdbpkrHbL7eRamW2kcG/exec" data-title="Video Editing with AI" data-cap="100" data-button="Register" data-success="" novalidate hidden>
+        <h3>Register for this event</h3>
+        <p class="ev-sub">Video Editing with AI &#183; Tue, 12 Jan 2027</p>
+        <div class="ev-grid2">
+          <div class="ev-f"><label for="name-video-editing-with-ai">Full name *</label><input id="name-video-editing-with-ai" name="name" type="text" autocomplete="name" required maxlength="160" /></div>
+          <div class="ev-f"><label for="email-video-editing-with-ai">Email *</label><input id="email-video-editing-with-ai" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="160" /></div>
+          <div class="ev-f"><label for="phone-video-editing-with-ai">Phone *</label><input id="phone-video-editing-with-ai" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="160" placeholder="+8801..." /></div>
+          <div class="ev-f"><label for="org-video-editing-with-ai">Organisation or role</label><input id="org-video-editing-with-ai" name="org" type="text" autocomplete="organization" maxlength="160" /></div>
+        </div>
+        <input type="hidden" name="guests" value="1" />
+        <div class="ev-f"><label for="q-video-editing-with-ai-level">Your editing experience *</label><select id="q-video-editing-with-ai-level" name="q_level" required><option value="">Choose…</option><option>Complete beginner</option><option>Some experience</option><option>Edit regularly</option><option>Professional</option></select></div>
+<div class="ev-f"><label for="q-video-editing-with-ai-software">Which editing software do you use?</label><select id="q-video-editing-with-ai-software" name="q_software"><option value="">Choose…</option><option>CapCut</option><option>Premiere Pro</option><option>DaVinci Resolve</option><option>Final Cut Pro</option><option>Filmora</option><option>Mobile apps only</option><option>None yet</option><option>Other</option></select></div>
+<div class="ev-f"><label for="q-video-editing-with-ai-goal">What do you want to make with video? *</label><select id="q-video-editing-with-ai-goal" name="q_goal" required><option value="">Choose…</option><option>YouTube videos</option><option>Social media reels</option><option>Business or product videos</option><option>School or university work</option><option>Just curious</option></select></div>
+<div class="ev-f"><label for="q-video-editing-with-ai-question">What would you like to learn or ask?</label><textarea id="q-video-editing-with-ai-question" name="q_question" rows="3" maxlength="500"></textarea></div>
+<div class="ev-f"><label for="q-video-editing-with-ai-source">How did you hear about this event?</label><select id="q-video-editing-with-ai-source" name="q_source"><option value="">Choose…</option><option>Facebook</option><option>LinkedIn</option><option>Instagram</option><option>A friend</option><option>This website</option><option>Other</option></select></div>
+<input class="ev-hp" name="company_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label class="ev-check"><input type="checkbox" name="consent" required /> <span>I agree to receive emails about this event. We never share your details.</span></label>
+        <button class="btn btn-lime ev-submit" type="submit"><span>Register</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="ev-msg" role="status" aria-live="polite"></p>
+        <p class="ev-done" hidden></p>
+      </form>
+  </main>
+  <script src="/events/events.js?v=7b6861cb" defer></script>
+</body>
+</html>
