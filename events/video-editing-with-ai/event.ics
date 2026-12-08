@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//abdullahalfahim.bd//Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:video-editing-with-ai@abdullahalfahim.bd
+DTSTAMP:20261208T110429Z
+DTSTART:20270112T130000Z
+DTEND:20270112T150000Z
+SUMMARY:Video Editing with AI
+DESCRIPTION:A free live workshop on cutting better videos in less time with AI tools\, from captions and clean audio to fast edits for reels and YouTube.\nhttps://abdullahalfahim.bd/events/video-editing-with-ai/
+LOCATION:Online
+URL:https://abdullahalfahim.bd/events/video-editing-with-ai/
+END:VEVENT
+END:VCALENDAR

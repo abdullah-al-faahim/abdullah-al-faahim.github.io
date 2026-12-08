@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Broadcast Incident Management: Dead Air and Post-Mortems · Abdullah Al Fahim</title>
+  <meta name="description" content="Incident management for broadcasters: handling dead air in the first minutes, logging the root cause and running a blameless post-mortem that prevents repeats." />
+  <meta name="author" content="Abdullah Al Fahim" />
+  <meta name="theme-color" content="#1e066f" />
+  <link rel="canonical" href="https://abdullahalfahim.bd/blog/incident-management-broadcasters/" />
+  <link rel="me" href="https://linkedin.com/in/abdullah-al-fahim" />
+  <link rel="me" href="https://github.com/abdullah-al-faahim" />
+  <link rel="me" href="https://behance.net/hire-fahim" />
+  <link rel="me" href="https://dribbble.com/hire-fahim" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Abdullah Al Fahim" />
+  <meta property="og:url" content="https://abdullahalfahim.bd/blog/incident-management-broadcasters/" />
+  <meta property="og:title" content="Broadcast Incident Management: Dead Air and Post-Mortems · Abdullah Al Fahim" />
+  <meta property="og:description" content="Incident management for broadcasters: handling dead air in the first minutes, logging the root cause and running a blameless post-mortem that prevents repeats." />
+  <meta property="og:image" content="https://abdullahalfahim.bd/blog/media/covers/incident-management-broadcasters.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Incident Management for Broadcasters: Handling Dead Air, Logging the Root Cause, and Running a Blameless Post-Mortem, a post by Abdullah Al Fahim" />
+  <meta name="twitter:image:alt" content="Incident Management for Broadcasters: Handling Dead Air, Logging the Root Cause, and Running a Blameless Post-Mortem, a post by Abdullah Al Fahim" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Broadcast Incident Management: Dead Air and Post-Mortems · Abdullah Al Fahim" />
+  <meta name="twitter:description" content="Incident management for broadcasters: handling dead air in the first minutes, logging the root cause and running a blameless post-mortem that prevents repeats." />
+  <meta name="twitter:image" content="https://abdullahalfahim.bd/blog/media/covers/incident-management-broadcasters.jpg" />
+  <meta property="article:published_time" content="2026-12-07" />
+  <meta property="article:modified_time" content="2026-12-07" />
+  <meta property="article:author" content="https://abdullahalfahim.bd/" />
+  <meta property="article:section" content="Broadcast technology" />
+  <meta property="article:tag" content="Broadcast" />
+  <meta property="article:tag" content="Incident Management" />
+  <meta property="article:tag" content="Dead Air" />
+  <meta property="article:tag" content="Root Cause" />
+  <meta property="article:tag" content="Post-Mortem" />
+  <meta property="article:tag" content="Operations" />
+  <meta name="keywords" content="Broadcast, Incident Management, Dead Air, Root Cause, Post-Mortem, Operations" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://abdullahalfahim.bd/blog/incident-management-broadcasters/#article", "headline": "Incident Management for Broadcasters: Handling Dead Air, Logging the Root Cause, and Running a Blameless Post-", "name": "Incident Management for Broadcasters: Handling Dead Air, Logging the Root Cause, and Running a Blameless Post-Mortem", "description": "Incident management for broadcasters: handling dead air in the first minutes, logging the root cause and running a blameless post-mortem that prevents repeats.", "url": "https://abdullahalfahim.bd/blog/incident-management-broadcasters/", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "image": {"@type": "ImageObject", "url": "https://abdullahalfahim.bd/blog/media/covers/incident-management-broadcasters.jpg", "width": 1600, "height": 900}, "inLanguage": "en", "articleSection": "Broadcast technology", "author": {"@type": "Person", "@id": "https://abdullahalfahim.bd/#person", "name": "Abdullah Al Fahim", "alternateName": ["Fahim Rifat", "Abdullah Al Faahim", "Fahim"], "url": "https://abdullahalfahim.bd/", "sameAs": ["https://linkedin.com/in/abdullah-al-fahim", "https://github.com/abdullah-al-faahim", "https://behance.net/hire-fahim", "https://dribbble.com/hire-fahim"]}, "publisher": {"@type": "Person", "@id": "https://abdullahalfahim.bd/#person", "name": "Abdullah Al Fahim", "alternateName": ["Fahim Rifat", "Abdullah Al Faahim", "Fahim"], "url": "https://abdullahalfahim.bd/", "sameAs": ["https://linkedin.com/in/abdullah-al-fahim", "https://github.com/abdullah-al-faahim", "https://behance.net/hire-fahim", "https://dribbble.com/hire-fahim"]}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://abdullahalfahim.bd/blog/incident-management-broadcasters/"}, "isPartOf": {"@type": "Blog", "@id": "https://abdullahalfahim.bd/blog/#blog", "name": "Abdullah Al Fahim · Blog"}, "about": {"@type": "Thing", "name": "Broadcast technology", "url": "https://abdullahalfahim.bd/blog/topic/broadcast/"}, "keywords": ["Broadcast", "Incident Management", "Dead Air", "Root Cause", "Post-Mortem", "Operations"], "wordCount": 1096, "timeRequired": "PT5M", "isAccessibleForFree": true, "copyrightHolder": {"@type": "Person", "@id": "https://abdullahalfahim.bd/#person", "name": "Abdullah Al Fahim", "alternateName": ["Fahim Rifat", "Abdullah Al Faahim", "Fahim"], "url": "https://abdullahalfahim.bd/", "sameAs": ["https://linkedin.com/in/abdullah-al-fahim", "https://github.com/abdullah-al-faahim", "https://behance.net/hire-fahim", "https://dribbble.com/hire-fahim"]}, "copyrightYear": 2026}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abdullahalfahim.bd/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://abdullahalfahim.bd/blog/"}, {"@type": "ListItem", "position": 3, "name": "Broadcast technology", "item": "https://abdullahalfahim.bd/blog/topic/broadcast/"}, {"@type": "ListItem", "position": 4, "name": "Incident Management for Broadcasters: Handling Dead Air, Logging the Root Cause, and Running a Blameless Post-Mortem", "item": "https://abdullahalfahim.bd/blog/incident-management-broadcasters/"}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="Abdullah Al Fahim · Blog" href="/blog/feed.xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg?v=g" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/assets/fonts/sora.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="/showcase/showcase.css?v=12b3534c" />
+  <link rel="stylesheet" href="/blog/blog.css?v=40720201" />
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+</head>
+<body>
+  <!-- generated by tools/build_blog.py -->
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="read-bar" aria-hidden="true"><i></i></div>
+  <header class="top">
+    <nav class="wrap" aria-label="Main">
+      <a class="logo" href="/">Abdullah Al <span>Fahim</span></a>
+      <ul class="links" id="links">
+        <li><a href="/">Home</a></li>
+        <li class="has-sub">
+          <a href="/#about">About</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="aboutSub" aria-label="Show more About links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+          <ul class="sub" id="aboutSub">
+            <li><a href="/cv/Abdullah%20Al%20Fahim_CV.pdf" target="_blank" rel="noopener" data-cv>My CV</a></li>
+            <li><a href="/#experience">Experience</a></li>
+            <li><a href="/#recognition">Recognition</a></li>
+            <li><a href="/#services">Services</a></li>
+            <li><a href="/media-kit/">Media Kit</a></li>
+          </ul>
+        </li>
+        <li><a href="/utopia/">Studio</a></li>
+        <li class="has-sub mega">
+          <a href="/apps/">Apps</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="appsSub" aria-label="Show more Apps links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+          <ul class="sub mega-sub" id="appsSub">
+            <li class="mg"><span class="mg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9h10v8a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 17z"/><path d="M8 6l-1.5-2M16 6l1.5-2M7 9a5 5 0 0 1 10 0M10 12.5h.01M14 12.5h.01"/></svg>Android apps<small>6</small></span><ul><li><a href="/apps/reelforge/">ReelForge</a></li><li><a href="/apps/taka/">Taka · টাকা</a></li><li><a href="/apps/alljobs-reimagined/">Alljobs Reimagined</a></li><li><a href="/apps/taskbell/">TaskBell</a></li><li><a href="/apps/zakat-calculator/">Zakat Calculator</a></li><li><a href="/apps/battery-saver/">Battery Saver</a></li></ul></li>
+            <li class="mg"><span class="mg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12 4.3l9-1.3v8.5h-9zM3 13h7.5v7L3 18.8zM12 13h9v8.2l-9-1.3z"/></svg>Windows software<small>3</small></span><ul><li><a href="/apps/photo-viewer/">Photo Viewer</a></li><li><a href="/apps/quickview/">QuickView</a></li><li><a href="/apps/filexp/">FileXP</a></li></ul></li>
+            <li class="mg"><span class="mg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M6.5 6.8h.01M9 6.8h.01"/></svg>Web apps<small>2</small></span><ul><li><a href="/web-apps/flip-clock/">Flip Clock</a></li><li><a href="/gatepass/">Gatepass</a></li></ul></li>
+            <li class="mg"><span class="mg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4M15.5 11.5h.01M18 13.5h.01"/></svg>Games<small>3</small></span><ul><li><a href="/games/oxford-3000/">Oxford 3000™</a></li><li><a href="/games/sudoku/">Sudoku</a></li><li><a href="/games/wordsearch/">Word Search</a></li><li><a href="/games/">All games</a></li></ul></li>
+          </ul>
+        </li>
+        <li><a href="/shop/">Shop</a></li>
+        <li><a href="/events/">Events</a></li>
+        <li><a href="/blog/" aria-current="true">Blog</a></li>
+        <li class="m-book"><a href="/#book">Book a Meeting</a></li>
+      </ul>
+      <button class="icon-btn menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
+      <a class="btn btn-lime hire" href="/#book">Book a Meeting</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="post">
+      <header class="post-head wrap">
+        <a class="crumb" href="/blog/">&#8592; All posts</a>
+        <a class="pc-cat" href="/blog/topic/broadcast/">Broadcast technology</a>
+        <h1>Incident Management for Broadcasters: Handling Dead Air, Logging the Root Cause, and Running a Blameless Post-Mortem</h1>
+        <p class="post-excerpt">When the screen goes black, the first minute is about restoring air. The next week is about making sure it doesn&#x27;t happen again. A complete incident process for TV channels, from first response to the final report.</p>
+        <div class="byline">
+          <img src="/assets/img/avatar.webp" alt="" width="44" height="44" />
+          <div><b>Abdullah Al Fahim</b><span><time datetime="2026-12-07">7 Dec 2026</time> &#183; 5 min read<span class="reads" data-reads="/blog/incident-management-broadcasters/" hidden></span></span></div>
+        </div>
+      </header>
+      <div class="wrap"><figure class="post-cover"><img src="/blog/media/covers/incident-management-broadcasters.jpg" alt="An incident timeline from detection to restore to review, with a stopwatch and a root cause magnifying glass." width="1600" height="900" fetchpriority="high" decoding="async" /></figure></div>
+      <div class="post-layout wrap">
+        <aside class="post-toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#what-counts-as-an-incident">What counts as an incident?</a></li><li><a href="#severity-levels">Severity levels</a></li><li><a href="#phase-1-detect">Phase 1: Detect</a></li><li><a href="#phase-2-restore-air-first">Phase 2: Restore air first</a></li><li><a href="#phase-3-communicate">Phase 3: Communicate</a></li><li><a href="#phase-4-log-while-its-fresh">Phase 4: Log while it’s fresh</a></li><li><a href="#phase-5-find-the-root-cause">Phase 5: Find the root cause</a></li><li><a href="#phase-6-the-blameless-post-mortem">Phase 6: The blameless post-mortem</a></li><li><a href="#phase-7-close-the-loop">Phase 7: Close the loop</a></li><li><a href="#the-takeaway">The takeaway</a></li><li><a href="#summary">Summary</a></li></ol></aside>
+        <div class="prose">
+<p>Every broadcast facility will have incidents. Equipment fails, feeds drop, files are corrupted, people make mistakes. What separates a mature operation from a fragile one isn&rsquo;t whether incidents happen. It&rsquo;s what happens <strong>during</strong> them and <strong>after</strong> them.</p>
+<p>In the leadership series on this blog, I wrote about the human side: <a href="/blog/dead-air-30-second-decisions/">making decisions in the first 30 seconds</a> and <a href="/blog/blameless-post-mortems-broadcast-engineering/">why post-mortems should be blameless</a>. This post is the operational version: a complete incident process a TV channel can adopt, from the moment something goes wrong to the moment the lesson is built into the system.</p>
+<figure class="fig"><img loading="lazy" decoding="async" alt="A hand on a lit broadcast control panel." src="/blog/media/photos/incident-management-broadcasters.webp" /><figcaption>Incidents are handled in phases: restore first, learn afterwards.</figcaption></figure>
+<p class="credit">Photo: <a href="https://www.rawpixel.com/image/5974685/djs-hands-mixing-console-buttons-club">DJ&#x27;s hands mixing console buttons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, via rawpixel.</p>
+
+<h2 id="what-counts-as-an-incident">What counts as an incident?</h2>
+<p>Define it clearly, or people will argue about whether to report. A practical definition:</p>
+<blockquote>
+<p>An incident is any unplanned event that affected, or could have affected, what viewers see or hear, or that removed protection (redundancy) from the on-air chain.</p>
+</blockquote>
+<p>That includes near-misses. A backup that failed during a test, or a wrong commercial that was caught just before air, is valuable information.</p>
+<h2 id="severity-levels">Severity levels</h2>
+<p>Severity decides who&rsquo;s involved and how fast. For example:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Description</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S1</strong></td>
+<td>Channel off air or seriously wrong on air</td>
+<td>Dead air, black, silence, wrong programme</td>
+</tr>
+<tr>
+<td><strong>S2</strong></td>
+<td>Visible/audible degradation, or redundancy lost on a critical chain</td>
+<td>Audio out of sync, logo missing, backup encoder failed</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>Minor issue, no viewer impact</td>
+<td>Monitoring fault, non-critical equipment down</td>
+</tr>
+</tbody>
+</table></div>
+<p>Write down who must be informed at each level and how quickly: the shift engineer, the head of engineering, the editorial duty officer, management.</p>
+<h2 id="phase-1-detect">Phase 1: Detect</h2>
+<figure class="fig"><img loading="lazy" decoding="async" alt="Diagram: Seven phases of an incident." src="/blog/media/design/incident-management-broadcasters-1.svg" /><figcaption>Seven phases of an incident.</figcaption></figure>
+<p>Faster detection means shorter outages. Sources:</p>
+<ul>
+<li>Off-air monitoring and alarms</li>
+<li>The MCR operator watching the wall</li>
+<li>Calls from viewers, distributors or the newsroom (ideally the last to notice, not the first)</li>
+</ul>
+<p>Every detection source should lead to a clear first owner: one named person who takes charge.</p>
+<h2 id="phase-2-restore-air-first">Phase 2: Restore air first</h2>
+<p>During an S1 incident, the priority isn&rsquo;t to understand the cause. It&rsquo;s to <strong>get a correct picture back on air</strong>.</p>
+<p>A short, practised sequence helps:</p>
+<ol>
+<li><strong>Confirm</strong> what viewers see (check off-air, not just internal monitors).</li>
+<li><strong>Switch to backup</strong> or an emergency source: backup playout chain, a filler programme, a standby slate.</li>
+<li><strong>Announce</strong> the incident to the shift team, so everyone knows who&rsquo;s leading.</li>
+<li><strong>Stabilise</strong>: once air is correct, stop and check before making more changes.</li>
+</ol>
+<p>Each channel should have a prepared <strong>emergency source</strong>: a loop, a programme or a slate that can go to air in seconds. It&rsquo;s better to show something planned than black.</p>
+<p>Avoid the common trap: an engineer starts troubleshooting the failed device while the screen is still black. Restore first, investigate second.</p>
+<h2 id="phase-3-communicate">Phase 3: Communicate</h2>
+<p>During the incident:</p>
+<ul>
+<li>One person leads, and one person (if available) handles communication.</li>
+<li>Keep updates short: what happened, current status, next update time.</li>
+<li>Inform the editorial/programming team early. They may need to adjust running orders, re-schedule commercials or prepare an on-air apology.</li>
+</ul>
+<p>After air is restored, send a short initial note: time, duration, impact, current status. The full report comes later.</p>
+<h2 id="phase-4-log-while-its-fresh">Phase 4: Log while it&rsquo;s fresh</h2>
+<p>Memories fade quickly. Within the same shift, record:</p>
+<ul>
+<li><strong>Timeline:</strong> when it started, when it was detected, each action and its time, when air was restored. Use the station clock and logs from automation, monitoring and devices.</li>
+<li><strong>Impact:</strong> what viewers saw, for how long, which channels or services.</li>
+<li><strong>Actions taken:</strong> what worked, what didn&rsquo;t.</li>
+<li><strong>Current state:</strong> what is still running on backup, and what needs to be fixed.</li>
+</ul>
+<p>A simple incident form in a shared folder or spreadsheet works well. The important thing is that it&rsquo;s filled in every time.</p>
+<h2 id="phase-5-find-the-root-cause">Phase 5: Find the root cause</h2>
+<p>&ldquo;The encoder failed&rdquo; is a symptom, not a cause. A good root-cause analysis keeps asking <strong>why</strong> until it reaches something that can be fixed.</p>
+<p>The <strong>5 Whys</strong> technique is simple and effective:</p>
+<ol>
+<li>Why did the channel go black? <em>The main playout server stopped outputting.</em></li>
+<li>Why did it stop? <em>Its storage was full.</em></li>
+<li>Why was it full? <em>Old media wasn&rsquo;t deleted automatically.</em></li>
+<li>Why not? <em>The cleanup task had stopped after a software update.</em></li>
+<li>Why didn&rsquo;t we notice? <em>Disk space wasn&rsquo;t monitored on that server.</em></li>
+</ol>
+<p>Now there are real actions: fix the cleanup task, add disk monitoring, add a check to the update procedure.</p>
+<p>Also ask the <strong>redundancy question</strong>: <em>why didn&rsquo;t the backup take over?</em> Often that&rsquo;s the more important finding.</p>
+<p>Usually there are several contributing causes, not one. Write them all down.</p>
+<h2 id="phase-6-the-blameless-post-mortem">Phase 6: The blameless post-mortem</h2>
+<p>For S1 and significant S2 incidents, hold a short review meeting within a few days. The rules:</p>
+<ul>
+<li><strong>Focus on systems, not individuals.</strong> If a person made an error, ask why the system made that error easy.</li>
+<li><strong>Everyone involved is heard</strong>, including the most junior operator.</li>
+<li><strong>Facts first</strong>: walk through the timeline before discussing causes.</li>
+<li><strong>End with actions</strong>, each with an owner and a due date.</li>
+</ul>
+<p>A good report template:</p>
+<ol>
+<li>Summary (three or four sentences)</li>
+<li>Impact</li>
+<li>Timeline</li>
+<li>Root cause and contributing factors</li>
+<li>What went well</li>
+<li>What could be improved</li>
+<li>Actions (owner, due date)</li>
+</ol>
+<p>The &ldquo;what went well&rdquo; section matters. It reinforces the habits that limited the damage.</p>
+<h2 id="phase-7-close-the-loop">Phase 7: Close the loop</h2>
+<p>Post-mortems are only useful if the actions get done. Track them in a shared list and review them in regular engineering meetings. Close an incident only when its actions are finished.</p>
+<p>Over time, review incidents together:</p>
+<ul>
+<li>Which equipment or process appears most often?</li>
+<li>Are detection times getting shorter?</li>
+<li>Are restore times getting shorter?</li>
+</ul>
+<p>Those trends make the case for training, maintenance and investment.</p>
+<h2 id="the-takeaway">The takeaway</h2>
+<ul>
+<li>Define incidents and severity levels clearly.</li>
+<li><strong>Restore air first</strong>, using a prepared emergency source.</li>
+<li>Communicate early and simply.</li>
+<li>Log the timeline while it&rsquo;s fresh.</li>
+<li>Dig for root causes, including why redundancy didn&rsquo;t help.</li>
+<li>Run blameless reviews that end in owned actions.</li>
+<li>Track the actions to completion.</li>
+</ul>
+<p>Incidents will always happen. A good process makes each one shorter than the last, and makes sure the same one never happens twice.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Define incidents and severity levels clearly.</li>
+<li>Restore air first, using a prepared emergency source.</li>
+<li>Communicate early and log the timeline while it&rsquo;s fresh.</li>
+<li>Find root causes, including why redundancy didn&rsquo;t help.</li>
+<li>Run blameless reviews and track actions to completion.</li>
+</ul>
+<figure class="fig"><img loading="lazy" decoding="async" alt="Cheat sheet: Incident Management for Broadcasters." src="/blog/media/design/incident-management-broadcasters-cheat.svg" /><figcaption>Save this cheat sheet.</figcaption></figure>
+        </div>
+        <aside class="post-side">
+          <ul class="post-tags" aria-label="Tags"><li>Broadcast</li><li>Incident Management</li><li>Dead Air</li><li>Root Cause</li><li>Post-Mortem</li><li>Operations</li></ul>
+          <div class="share">
+            <b>Share</b>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://abdullahalfahim.bd/blog/incident-management-broadcasters/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://twitter.com/intent/tweet?url=https://abdullahalfahim.bd/blog/incident-management-broadcasters/&amp;text=Incident Management for Broadcasters: Handling Dead Air, Logging the Root Cause, and Running a Blameless Post-Mortem" target="_blank" rel="noopener">X</a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://abdullahalfahim.bd/blog/incident-management-broadcasters/" target="_blank" rel="noopener">Facebook</a>
+            <button type="button" class="copy-link" data-url="https://abdullahalfahim.bd/blog/incident-management-broadcasters/">Copy link</button>
+          </div>
+          <div class="resources"><b>Resources</b><a href="/blog/media/social/incident-management-broadcasters.jpg" download="incident-management-broadcasters-thumbnail-portrait.jpg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><span>Thumbnail image (portrait)<small>1080 × 1350 · JPG</small></span></a><a href="/blog/media/og/incident-management-broadcasters.jpg" download="incident-management-broadcasters-thumbnail-landscape.jpg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><span>Thumbnail image (landscape)<small>1200 × 630 · JPG</small></span></a><a href="/blog/media/covers/incident-management-broadcasters.jpg" download="incident-management-broadcasters-cover.jpg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><span>Cover image (landscape)<small>1600 × 900 · JPG</small></span></a></div>
+        </aside>
+      </div>
+      <div class="wrap post-end">
+        <div class="author-card">
+          <img src="/assets/img/avatar.webp" alt="" width="72" height="72" loading="lazy" />
+          <div>
+            <b>Written by Abdullah Al Fahim</b>
+            <p>Broadcast engineer at Channel i, brand and social media designer, and maker of offline-first apps for Bangladesh.</p>
+            <a href="/">See my work <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+          </div>
+        </div>
+        <nav class="post-nav" aria-label="More posts"><a class="prev" href="/blog/giving-taking-design-critique/"><small>Newer</small><b>Giving and Taking Critique as a Designer</b></a><a class="next" href="/blog/brand-guidelines-are-leadership-documents/"><small>Older</small><b>Brand Guidelines Are Leadership Documents</b></a></nav>
+      </div>
+    </article>
+    <section class="more-posts"><div class="wrap"><span class="eyebrow">Keep reading</span><div class="post-grid three"><a class="post-card" href="/blog/preventive-maintenance-broadcast-facility/" data-cat="broadcast" data-topic="Broadcast technology" data-q="preventive maintenance in a broadcast facility: keeping equipment healthy without risking air time in a 24/7 channel there is never a good time to switch something off. here is how to plan preventive maintenance so equipment stays healthy and the air stays safe. broadcast technology"><span class="pc-im"><img src="/blog/media/covers/preventive-maintenance-broadcast-facility.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="pc-meta"><span class="pc-cat">Broadcast technology</span><time datetime="2026-11-30">30 Nov 2026</time></span><b>Preventive Maintenance in a Broadcast Facility: Keeping Equipment Healthy Without Risking Air Time</b><small>In a 24/7 channel there is never a good time to switch something off. Here is how to plan preventive maintenance so equipment stays healthy and the air stays safe.</small><span class="pc-read">6 min read<span class="reads" data-reads="/blog/preventive-maintenance-broadcast-facility/" hidden></span></span></a><a class="post-card" href="/blog/broadcast-monitoring-alarm-strategy/" data-cat="broadcast" data-topic="Broadcast technology" data-q="monitoring and alarm strategy for broadcast: which signals matter, cutting alert fatigue, and what to put on the mcr wall a control room with hundreds of alarms isn&#x27;t well monitored. it&#x27;s noisy. how to decide which signals matter, design alarms people actually trust, and lay out a multiviewer wall that shows problems before viewers notice. broadcast technology"><span class="pc-im"><img src="/blog/media/covers/broadcast-monitoring-alarm-strategy.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="pc-meta"><span class="pc-cat">Broadcast technology</span><time datetime="2026-11-23">23 Nov 2026</time></span><b>Monitoring and Alarm Strategy for Broadcast: Which Signals Matter, Cutting Alert Fatigue, and What to Put on the MCR Wall</b><small>A control room with hundreds of alarms isn&#x27;t well monitored. It&#x27;s noisy. How to decide which signals matter, design alarms people actually trust, and lay out a multiviewer wall that shows problems before viewers notice.</small><span class="pc-read">6 min read<span class="reads" data-reads="/blog/broadcast-monitoring-alarm-strategy/" hidden></span></span></a><a class="post-card" href="/blog/redundancy-n-plus-1-vs-2n-broadcast/" data-cat="broadcast" data-topic="Broadcast technology" data-q="designing redundancy for 24/7 transmission: n+1 vs 2n, failover testing, and when each is worth the cost every tv channel says it has a backup. the real questions are which kind, for which part of the chain, and whether anyone has proven it actually takes over. a practical guide to n+1, 2n and failover testing. broadcast technology"><span class="pc-im"><img src="/blog/media/covers/redundancy-n-plus-1-vs-2n-broadcast.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="pc-meta"><span class="pc-cat">Broadcast technology</span><time datetime="2026-11-16">16 Nov 2026</time></span><b>Designing Redundancy for 24/7 Transmission: N+1 vs 2N, Failover Testing, and When Each Is Worth the Cost</b><small>Every TV channel says it has a backup. The real questions are which kind, for which part of the chain, and whether anyone has proven it actually takes over. A practical guide to N+1, 2N and failover testing.</small><span class="pc-read">7 min read<span class="reads" data-reads="/blog/redundancy-n-plus-1-vs-2n-broadcast/" hidden></span></span></a></div></div></section>
+  </main>
+  <section class="deep contact sf-cta" aria-label="Contact">
+      <div class="wrap">
+        <h2>Got a brand, campaign or app <em>coming up?</em></h2>
+        <p class="sub">Send me what you&#8217;re making and when you need it, or <a href="/#book">book a call</a>. Email or LinkedIn is the fastest way to reach me.</p>
+        <div class="hero-actions">
+          <a class="btn btn-lime" href="mailto:contact@abdullahalfahim.bd"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#email" /></svg>contact@abdullahalfahim.bd</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/abdullah-al-fahim"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#linkedin" /></svg>Message me on LinkedIn</a>
+          <a class="btn btn-ghost" href="/cv/Abdullah%20Al%20Fahim_CV.pdf" download="Abdullah Al Fahim_CV.pdf"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download CV</a>
+          <a class="btn btn-ghost" href="/cv/Abdullah%20Al%20Fahim_CV.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Preview CV</a>
+        </div>
+        <ul class="socials">
+          <li><a href="https://behance.net/hire-fahim"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#behance" /></svg>Behance</a></li>
+          <li><a href="https://dribbble.com/hire-fahim"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#dribbble" /></svg>Dribbble</a></li>
+          <li><a href="https://linkedin.com/in/abdullah-al-fahim"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#linkedin" /></svg>LinkedIn</a></li>
+          <li><a href="https://github.com/abdullah-al-faahim"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#github" /></svg>GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  <footer class="sf">
+    <div class="wrap">
+      <div class="sf-grid">
+        <div class="sf-brand">
+          <a class="logo" href="/" aria-label="Abdullah Al Fahim, home">Abdullah Al <span>Fahim</span></a>
+          <p class="sf-line">Creative technologist in Dhaka.</p>
+          <p>Broadcast operations engineer at Channel i, brand identity designer and builder of small, useful tools for Bangladesh.</p>
+          <p class="sf-place">Dhaka, Bangladesh</p>
+        </div>
+        <nav class="sf-col" aria-label="Explore">
+          <h2>Explore</h2>
+          <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/cv/Abdullah%20Al%20Fahim_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+          <li><a href="/utopia/">Studio</a></li>
+          <li><a href="/shop/">Shop</a></li>
+          <li><a href="/events/">Events</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          </ul>
+        </nav>
+        <nav class="sf-col" aria-label="Android apps">
+          <h2>Android apps</h2>
+          <ul>
+          <li><a href="/apps/reelforge/">ReelForge</a></li>
+          <li><a href="/apps/taka/">Taka · টাকা</a></li>
+          <li><a href="/apps/alljobs-reimagined/">Alljobs Reimagined</a></li>
+          <li><a href="/apps/taskbell/">TaskBell</a></li>
+          <li><a href="/apps/zakat-calculator/">Zakat Calculator</a></li>
+          <li><a href="/apps/battery-saver/">Battery Saver</a></li>
+          </ul>
+        </nav>
+        <nav class="sf-col" aria-label="Windows software">
+          <h2>Windows software</h2>
+          <ul>
+          <li><a href="/apps/photo-viewer/">Photo Viewer</a></li>
+          <li><a href="/apps/quickview/">QuickView</a></li>
+          <li><a href="/apps/filexp/">FileXP</a></li>
+          </ul>
+        </nav>
+        <nav class="sf-col" aria-label="Work with me">
+          <h2>Work with me</h2>
+          <ul>
+          <li><a href="/#book">Book a meeting</a></li>
+          <li><a href="/utopia/#quote">Get a quote</a></li>
+          <li><a href="/media-kit/">Media Kit</a></li>
+          <li><a href="https://github.com/abdullah-al-faahim">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/abdullah-al-fahim">LinkedIn</a></li>
+          </ul>
+        </nav>
+      </div>
+      <form class="sf-news" data-endpoint="https://script.google.com/macros/s/AKfycbxnNUlZmuTSw_UC-P6NwjmOIrMwaecBCln59KAoylqlQpfQgEdbpkrHbL7eRamW2kcG/exec" novalidate>
+        <div class="sf-news-copy">
+          <h2>Get new posts and app updates</h2>
+          <p>A short email when I publish a new post or release an app. No spam.</p>
+        </div>
+        <div class="sf-news-form">
+          <label class="sf-sr" for="sfEmail">Email address</label>
+          <input id="sfEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required maxlength="120" />
+          <input class="sf-hp" name="company_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn btn-lime" type="submit"><span>Subscribe</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="sf-msg" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="sf-bar">
+        <span>&#169; <span id="year">2026</span> Abdullah Al Fahim (Fahim Rifat)</span>
+        <a class="sf-top" href="#top">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <script src="/blog/blog.js?v=ac01387e" defer></script>
+  <script src="/assets/pull-refresh.js?v=d3171870" defer></script>
+  <script src="/assets/footer.js?v=431fdddf" defer></script>
+  <script data-goatcounter="https://fahim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
