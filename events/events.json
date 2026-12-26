@@ -1,0 +1,21 @@
+{
+ "events": [
+  {
+   "id": "video-editing-with-ai",
+   "title": "Video Editing with AI",
+   "start": "2027-01-12T19:00:00+06:00",
+   "end": "2027-01-12T21:00:00+06:00",
+   "capacity": 100,
+   "open": true,
+   "status": "published",
+   "venue": "Online",
+   "mode": "online",
+   "type": "Workshop",
+   "price": "Free",
+   "price_note": "Free for everyone. The join link is emailed to you before the event.",
+   "online_url": "",
+   "deadline": "2026-12-31T23:59:00+06:00",
+   "require_phone": true
+  }
+ ]
+}

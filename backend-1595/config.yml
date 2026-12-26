@@ -1,0 +1,1660 @@
+# What the admin panel (/backend-1595/) can edit. Each group is an entry of its side menu.
+# An item is one content file (file), a folder of them (folder) or a built-in screen (screen).
+# Fields only give a content key a nice label, a hint or a special input: a key without a field here still
+# shows up in the panel with a field made from its value, and so does a new file in content/ (under "Other content").
+# widget: string, text, number, boolean, select, list, object, image, file, markdown, datetime, relation
+# side: true puts a field in the side column.
+repo: abdullah-al-faahim/portfolio-source
+branch: main
+site: https://abdullahalfahim.bd
+login: {name: Fahim, picture: /media-kit/headshots/cutout-home.webp}   # the sign-in screen
+media_folder: assets/img/uploads
+groups:
+- label: Posts
+  icon: push-pin
+  items:
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    folder: content/blog
+    extension: md
+    fields:
+    - {label: Title, name: title, widget: string}
+    - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, hint: 'Pick a future date to schedule the post: it goes live automatically just after midnight (Dhaka time) on that day.', side: true}
+    - {label: Topic, name: category, widget: relation, from: content/topics.yml, list: topics, value: id, show: name, side: true}
+    - {label: Short summary, name: excerpt, widget: text, hint: 'One or two sentences. Shown on cards, in search results and when the link is shared.'}
+    - {label: Search title, name: seo_title, widget: string, required: false, hint: 'Shown in Google and Bing results instead of the full title. Keep it under 60 characters, main keyword first.', side: true}
+    - {label: Search description, name: seo_description, widget: text, required: false, hint: Shown in search results. 140-160 characters with the words people search for., side: true}
+    - {label: Last updated, name: updated, widget: datetime, required: false, format: YYYY-MM-DD, hint: 'Set when you revise a post, so search engines see it is current.', side: true}
+    - {label: Cover image, name: cover, widget: image, required: false, media_folder: /blog/media/covers, public_folder: /blog/media/covers, hint: '16:9 works best, for example 1600 × 900.', side: true}
+    - {label: Cover description, name: cover_alt, widget: string, required: false, hint: 'What the cover shows, for screen readers.', side: true}
+    - {label: Tags, name: tags, widget: list, required: false, side: true}
+    - label: Resources (downloads for readers)
+      name: resources
+      widget: list
+      required: false
+      hint: Shown under Share on the post, after the LinkedIn image and cover downloads.
+      fields:
+      - {label: Title, name: title, widget: string}
+      - {label: File, name: file, widget: file, media_folder: /blog/media/resources, public_folder: /blog/media/resources}
+      - {label: Note, name: note, widget: string, required: false, hint: 'For example: PDF, 2 pages'}
+    - {label: Draft (hide from the site), name: draft, widget: boolean, default: false, required: false, side: true}
+    - {label: Post, name: body, widget: markdown}
+  - name: topics
+    label: Topics
+    file: content/topics.yml
+    view: /blog/
+    fields:
+    - label: Topics
+      name: topics
+      widget: list
+      fields:
+      - {label: Id, name: id, widget: string, hint: Used in addresses and posts; do not change it once posts use it.}
+      - {label: Name, name: name, widget: string}
+      - {label: Title of its page, name: title, widget: string}
+      - {label: Description, name: description, widget: text}
+      - {label: Intro, name: intro, widget: text}
+      - {label: Related tags, name: related_tags, widget: list, required: false}
+      - label: Glossary
+        name: glossary
+        widget: list
+        fields:
+        - {label: Term, name: term, widget: string}
+        - {label: Definition, name: definition, widget: text}
+        required: false
+      - label: Questions and answers
+        name: faq
+        widget: list
+        fields:
+        - {label: Question, name: q, widget: string}
+        - {label: Answer, name: a, widget: text}
+        required: false
+    - label: Columns of the Blog menu
+      name: columns
+      widget: list
+      fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Icon, name: icon, widget: select, options: [tech, design, people]}
+      - {label: Topics, name: topics, widget: relation, from: content/topics.yml, list: topics, value: id, show: name, multiple: true}
+  - name: newsletter
+    label: Newsletter
+    file: content/newsletter.yml
+    fields:
+    - label: Announcements
+      name: announcements
+      widget: list
+      hint: Offers and service news from Utopia SoftTech. Each is e-mailed once to every subscriber on the next daily run. New posts and products are announced by themselves.
+      fields:
+      - {label: Id, name: id, widget: string, hint: 'Unique, for example eid-2027-offer. It is never sent twice.'}
+      - {label: Title, name: title, widget: string}
+      - {label: Text, name: text, widget: text}
+      - {label: Link, name: url, widget: string, required: false}
+      - {label: Date, name: date, widget: datetime, format: YYYY-MM-DD}
+      - {label: Button, name: cta, widget: string, required: false}
+- label: Media
+  icon: images
+  items:
+  - name: media
+    label: Library
+    screen: media
+  - name: client-logos
+    label: Client logos
+    screen: media
+    folder: clients
+    note: The file name is the client name shown on the site. New logos join the moving row by themselves.
+  - name: headshots
+    label: Headshots
+    screen: media
+    folder: media-kit/headshots
+    note: Photos for the media kit, offered there as downloads in their original size.
+    original: true
+- label: Pages
+  icon: file-text
+  items:
+  - name: home
+    label: Home page
+    file: content/home.yml
+    view: /
+    fields:
+    - label: Search engines
+      name: seo
+      widget: object
+      fields:
+      - {label: Title, name: title, widget: text}
+      - {label: Description, name: description, widget: text}
+      - {label: Share image, name: image, widget: image}
+      - {label: Image alt, name: image_alt, widget: text}
+    - label: Hero
+      name: hero
+      widget: object
+      fields:
+      - {label: Big word behind the photo, name: word, widget: string}
+      - {label: Small label, name: label, widget: string}
+      - {label: Greeting, name: greeting, widget: string}
+      - {label: Name, name: name, widget: string}
+      - {label: Role, name: role, widget: string}
+      - {label: Text, name: text, widget: string}
+      - label: Buttons
+        name: buttons
+        widget: list
+        fields:
+        - {label: Label, name: label, widget: string}
+        - {label: Link, name: link, widget: string, hint: '#designs jumps to a section, /blog/ is a page, cv opens the CV.'}
+        - {label: Icon, name: icon, widget: select, options: [grid, phone, eye, book, arrow]}
+      - {label: Portrait (cut-out PNG or WebP), name: photo, widget: image, required: false, media_folder: media-kit/headshots, hint: Empty uses media-kit/headshots/cutout-home.}
+    - label: Moving words
+      name: ticker
+      widget: object
+      fields:
+      - {label: Show this section, name: show, widget: boolean, required: false, default: true}
+      - {label: Words, name: words, widget: list}
+    - label: About
+      name: about
+      widget: object
+      fields:
+      - {label: Show this section, name: show, widget: boolean, required: false, default: true}
+      - {label: Eyebrow, name: eyebrow, widget: string}
+      - {label: Heading, name: heading, widget: string, hint: '*words* = coloured, **words** = bold, [words](link) = link.'}
+      - {label: Text, name: text, widget: text, hint: 'Leave an empty line between paragraphs. *words* = coloured, **words** = bold, [words](link) = link. {years} counts the years since 2018.'}
+      - label: Facts
+        name: facts
+        widget: list
+        fields:
+        - {label: Label, name: label, widget: string}
+        - {label: Value, name: value, widget: string}
+      - label: Links
+        name: links
+        widget: list
+        fields:
+        - {label: Label, name: label, widget: string}
+        - {label: Link, name: link, widget: string}
+      - label: Roles
+        name: roles
+        widget: list
+        fields:
+        - {label: Icon, name: icon, widget: select, options: [broadcast, server, pen, phone, brand, social, banner, uiux, print, poster, art, apps]}
+        - {label: Title, name: title, widget: string}
+        - {label: Text, name: text, widget: text}
+        - {label: Hide it, name: hidden, widget: boolean, required: false}
+    - label: Why
+      name: why
+      widget: object
+      fields:
+      - {label: Show this section, name: show, widget: boolean, required: false, default: true}
+      - {label: Eyebrow, name: eyebrow, widget: string}
+      - {label: Heading, name: heading, widget: string, hint: '*words* = coloured, **words** = bold, [words](link) = link.'}
+      - label: Cards
+        name: cards
+        widget: list
+        fields:
+        - {label: Title, name: title, widget: string}
+        - {label: Text, name: text, widget: text}
+        - {label: Hide it, name: hidden, widget: boolean, required: false}
+    - label: Numbers
+      name: numbers
+      widget: object
+      fields:
+      - {label: Show this section, name: show, widget: boolean, required: false, default: true}
+      - {label: Eyebrow, name: eyebrow, widget: string}
+      - {label: Heading, name: heading, widget: string, hint: '*words* = coloured, **words** = bold, [words](link) = link.'}
+      - label: Cards
+        name: cards
+        widget: list
+        fields:
+        - {label: Number, name: number, widget: string, hint: '{projects} counts the design projects, {years} the years since 2018.'}
+        - {label: After, name: after, widget: string, required: false}
+        - {label: Label, name: label, widget: string}
+        - {label: Hide it, name: hidden, widget: boolean, required: false}
+      - {label: Note, name: note, widget: text}
+    - label: Experience
+      name: experience
+      widget: object
+      fields:
+      - {label: Show this section, name: show, widget: boolean, required: false, default: true}
+      - {label: Eyebrow, name: eyebrow, widget: string}
+      - {label: Heading, name: heading, widget: string, hint: '*words* = coloured, **words** = bold, [words](link) = link.'}
+      - label: Jobs
+        name: jobs
+        widget: list
+        fields:
+        - {label: Title, name: title, widget: string}
+        - {label: When, name: when, widget: string}
+        - {label: Where, name: where, widget: string}
+        - {label: Text, name: text, widget: text}
+        - {label: Logo, name: logo, widget: image}
+        - {label: Logo name, name: logo_name, widget: string}
+        - {label: Hide it, name: hidden, widget: boolean, required: false}
+      - {label: Leadership title, name: leadership_title, widget: string}
+      - label: Leadership
+        name: leadership
+        widget: list
+        fields:
+        - {label: Title, name: title, widget: string}
+        - {label: When, name: when, widget: string}
+        - {label: Text, name: text, widget: text}
+        - {label: Hide it, name: hidden, widget: boolean, required: false}
+      - {label: Languages title, name: languages_title, widget: string}
+      - label: Languages
+        name: languages
+        widget: list
+        fields:
+        - {label: Name, name: name, widget: string}
+        - {label: Level, name: level, widget: string}
+      - {label: Writing title, name: writing_title, widget: string}
+      - label: Writing
+        name: writing
+        widget: list
+        fields:
+        - {label: Title, name: title, widget: string}
+        - {label: Text, name: text, widget: string}
+        - {label: Link, name: link, widget: text}
+        - {label: Hide it, name: hidden, widget: boolean, required: false}
+    - label: Services
+      name: services
+      widget: object
+      fields:
+      - {label: Show this section, name: show, widget: boolean, required: false, default: true}
+      - {label: Eyebrow, name: eyebrow, widget: string}
+      - {label: Heading, name: heading, widget: string, hint: '*words* = coloured, **words** = bold, [words](link) = link.'}
+      - label: Cards
+        name: cards
+        widget: list
+        fields:
+        - {label: Icon, name: icon, widget: select, options: [brand, social, banner, uiux, print, poster, art, apps]}
+        - {label: Title, name: title, widget: string}
+        - {label: Text, name: text, widget: text}
+        - {label: Hide it, name: hidden, widget: boolean, required: false}
+      - {label: More title, name: more_title, widget: string}
+      - {label: More text, name: more_text, widget: string}
+      - {label: More button, name: more_button, widget: string}
+      - {label: More link, name: more_link, widget: string}
+    - label: Designs
+      name: designs
+      widget: object
+      fields:
+      - {label: Show this section, name: show, widget: boolean, required: false, default: true}
+      - {label: Eyebrow, name: eyebrow, widget: string}
+      - {label: Heading, name: heading, widget: string, hint: '*words* = coloured, **words** = bold, [words](link) = link.'}
+    - label: Apps
+      name: apps
+      widget: object
+      fields:
+      - {label: Show this section, name: show, widget: boolean, required: false, default: true}
+      - {label: Eyebrow, name: eyebrow, widget: string}
+      - {label: Heading, name: heading, widget: string, hint: '*words* = coloured, **words** = bold, [words](link) = link.'}
+      - {label: Text, name: text, widget: text}
+      - {label: More title, name: more_title, widget: string}
+      - {label: More button, name: more_button, widget: string}
+    - label: Clients
+      name: clients
+      widget: object
+      fields:
+      - {label: Show this section, name: show, widget: boolean, required: false, default: true}
+      - {label: Eyebrow, name: eyebrow, widget: string}
+      - {label: Heading, name: heading, widget: string, hint: '*words* = coloured, **words** = bold, [words](link) = link.'}
+    - label: Blog
+      name: blog
+      widget: object
+      fields:
+      - {label: Show this section, name: show, widget: boolean, required: false, default: true}
+      - {label: Eyebrow, name: eyebrow, widget: string}
+      - {label: Heading, name: heading, widget: string, hint: '*words* = coloured, **words** = bold, [words](link) = link.'}
+      - {label: Button, name: button, widget: string}
+    - label: Recognition
+      name: recognition
+      widget: object
+      fields:
+      - {label: Show this section, name: show, widget: boolean, required: false, default: true}
+      - {label: Eyebrow, name: eyebrow, widget: string}
+      - {label: Heading, name: heading, widget: string, hint: '*words* = coloured, **words** = bold, [words](link) = link.'}
+      - {label: Honors title, name: honors_title, widget: string}
+      - label: Honors
+        name: honors
+        widget: list
+        fields:
+        - {label: Mark, name: mark, widget: string}
+        - {label: Gold mark, name: gold, widget: boolean, required: false}
+        - {label: Title, name: title, widget: text}
+        - {label: Text, name: text, widget: text}
+        - {label: Hide it, name: hidden, widget: boolean, required: false}
+      - {label: Certifications title, name: certifications_title, widget: string}
+      - label: Certifications
+        name: certifications
+        widget: list
+        fields:
+        - {label: Title, name: title, widget: string}
+        - {label: When, name: when, widget: string}
+        - {label: By, name: by, widget: string}
+        - {label: Hide it, name: hidden, widget: boolean, required: false}
+      - {label: Badges title, name: badges_title, widget: string}
+      - {label: Badges link, name: badges_link, widget: string}
+      - {label: Wall button, name: wall_button, widget: string}
+    - label: Process
+      name: process
+      widget: object
+      fields:
+      - {label: Show this section, name: show, widget: boolean, required: false, default: true}
+      - {label: Eyebrow, name: eyebrow, widget: string}
+      - {label: Heading, name: heading, widget: string, hint: '*words* = coloured, **words** = bold, [words](link) = link.'}
+      - label: Steps
+        name: steps
+        widget: list
+        fields:
+        - {label: Title, name: title, widget: string}
+        - {label: Text, name: text, widget: string}
+        - {label: Hide it, name: hidden, widget: boolean, required: false}
+    - label: Toolbox
+      name: toolbox
+      widget: object
+      fields:
+      - {label: Show this section, name: show, widget: boolean, required: false, default: true}
+      - {label: Eyebrow, name: eyebrow, widget: string}
+      - {label: Heading, name: heading, widget: string, hint: '*words* = coloured, **words** = bold, [words](link) = link.'}
+      - label: Groups
+        name: groups
+        widget: list
+        fields:
+        - {label: Title, name: title, widget: string}
+        - {label: Icons, name: icons, widget: string, hint: 'Names from skillicons.dev with commas between them, without spaces. Empty shows the names as chips.', required: false}
+        - label: Tools
+          name: names
+          widget: list
+          field: {label: Text, name: item, widget: text}
+        - {label: Hide it, name: hidden, widget: boolean, required: false}
+    - label: Booking
+      name: booking
+      widget: object
+      fields:
+      - {label: Show this section, name: show, widget: boolean, required: false, default: true}
+      - {label: Eyebrow, name: eyebrow, widget: string}
+      - {label: Heading, name: heading, widget: string, hint: '*words* = coloured, **words** = bold, [words](link) = link.'}
+      - {label: Text, name: text, widget: text}
+      - {label: Cal.com user name, name: calendar, widget: string}
+      - label: Types
+        name: types
+        widget: list
+        fields:
+        - {label: Label, name: label, widget: string}
+        - {label: Text, name: text, widget: string}
+        - {label: Cal.com event name, name: event, widget: string}
+        - {label: Chosen first, name: chosen, widget: boolean, required: false}
+      - {label: Points, name: points, widget: list}
+  - name: about
+    label: About me
+    file: content/about.yml
+    view: /about/
+    fields:
+    - {label: Name, name: name, widget: string}
+    - {label: Also known as, name: aka, widget: string}
+    - {label: Role, name: role, widget: string}
+    - {label: Location, name: location, widget: string}
+    - {label: E-mail, name: email, widget: string}
+    - {label: Photo, name: photo, widget: image, media_folder: assets/img}
+    - {label: Search description, name: seo_description, widget: text}
+    - label: Headings and buttons
+      name: labels
+      widget: object
+      fields:
+      - {label: Eyebrow, name: eyebrow, widget: string}
+      - {label: Download, name: download, widget: string}
+      - {label: Contact button, name: contact_button, widget: string}
+      - {label: Print, name: print, widget: string}
+      - {label: Summary, name: summary, widget: string}
+      - {label: Experience, name: experience, widget: string}
+      - {label: Projects, name: projects, widget: string}
+      - {label: Education, name: education, widget: string}
+      - {label: Certifications, name: certifications, widget: string}
+      - {label: Leadership, name: leadership, widget: string}
+      - {label: Campus, name: campus, widget: string}
+      - {label: Publications, name: publications, widget: string}
+      - {label: Awards, name: awards, widget: string}
+      - {label: Newsletters, name: newsletters, widget: string}
+      - {label: Newsletters link, name: newsletters_link, widget: string}
+      - {label: Contact, name: contact, widget: string}
+      - {label: Contact note, name: contact_note, widget: string}
+      - {label: Skills, name: skills, widget: string}
+      - {label: Tools, name: tools, widget: string}
+      - {label: Languages, name: languages, widget: string}
+      collapsed: true
+    - label: Summary
+      name: summary
+      widget: list
+      field: {label: Paragraph, name: item, widget: text}
+    - label: Stats
+      name: stats
+      widget: list
+      fields:
+      - {label: Value, name: value, widget: string}
+      - {label: Label, name: label, widget: string}
+    - label: Links
+      name: links
+      widget: list
+      fields:
+      - {label: Label, name: label, widget: string}
+      - {label: Address, name: url, widget: string}
+    - label: Languages
+      name: languages
+      widget: list
+      fields:
+      - {label: Name, name: name, widget: string}
+      - {label: Level, name: level, widget: string}
+    - label: Skills
+      name: skills
+      widget: list
+      fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Items, name: items, widget: list}
+    - label: Tools
+      name: tools
+      widget: list
+      fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Items, name: items, widget: list}
+    - label: Experience
+      name: experience
+      widget: list
+      fields:
+      - {label: Role, name: role, widget: string}
+      - {label: Organisation, name: org, widget: string}
+      - {label: Place, name: place, widget: string}
+      - {label: Period, name: period, widget: string}
+      - label: Points
+        name: points
+        widget: list
+        field: {label: Text, name: item, widget: text}
+      - {label: Link, name: link, widget: string, required: false}
+    - label: Projects
+      name: projects
+      widget: list
+      fields:
+      - {label: Name, name: name, widget: string}
+      - {label: Kind, name: kind, widget: string}
+      - {label: Stack, name: stack, widget: string}
+      - {label: Year, name: year, widget: string}
+      - {label: Text, name: text, widget: text}
+      - {label: Link, name: link, widget: string, required: false}
+    - label: Education
+      name: education
+      widget: list
+      fields:
+      - {label: Degree, name: degree, widget: string}
+      - {label: School, name: school, widget: text}
+      - {label: Period, name: period, widget: string}
+      - label: Points
+        name: points
+        widget: list
+        field: {label: Text, name: item, widget: text}
+    - label: Certifications
+      name: certifications
+      widget: list
+      fields:
+      - {label: Name, name: name, widget: string}
+      - {label: By, name: by, widget: string}
+      - {label: When, name: when, widget: string}
+    - label: Leadership
+      name: leadership
+      widget: list
+      fields:
+      - {label: Role, name: role, widget: string}
+      - {label: Organisation, name: org, widget: string}
+      - {label: Period, name: period, widget: string}
+      - {label: Text, name: text, widget: text}
+    - label: Campus roles
+      name: campus_roles
+      widget: list
+      field: {label: Text, name: item, widget: text}
+    - label: Publications
+      name: publications
+      widget: list
+      fields:
+      - {label: Title, name: title, widget: text}
+      - {label: Authors, name: authors, widget: string}
+      - {label: When, name: when, widget: string}
+      - {label: DOI number, name: doi, widget: string}
+      - {label: Note, name: note, widget: text, required: false}
+    - label: Awards
+      name: awards
+      widget: list
+      fields:
+      - {label: Title, name: title, widget: text}
+      - {label: By, name: by, widget: string}
+      - {label: When, name: when, widget: string}
+    - {label: Newsletters, name: newsletters, widget: list}
+  - name: media-kit
+    label: Media kit
+    file: content/media-kit.yml
+    view: /media-kit/
+    fields:
+    - label: Headshots
+      name: headshots
+      widget: list
+      required: false
+      hint: Upload professional photos (large JPG or PNG). Every photo in media-kit/headshots/ shows on the page with a download button and goes into the ZIP. The first by file name is used at the top.
+      field: {label: Photo, name: photo, widget: image, media_folder: /media-kit/headshots, public_folder: /media-kit/headshots}
+    - {label: Tagline, name: tagline, widget: string}
+    - label: Top of the page
+      name: hero
+      widget: object
+      hint: For a photo standing in the half circle, upload a transparent PNG named cutout.png under Headshots.
+      fields:
+      - {label: Role (second line of the headline), name: role, widget: string}
+      - label: Chips around the photo (up to 4)
+        name: chips
+        widget: list
+        fields:
+        - {label: Label, name: label, widget: string}
+        - {label: Icon, name: icon, widget: select, options: [broadcast, brand, apps, leadership, it, ai, design]}
+      - label: Stats
+        name: stats
+        widget: object
+        fields:
+        - label: Left
+          name: left
+          widget: object
+          fields:
+          - {label: Number, name: value, widget: string}
+          - {label: Text, name: label, widget: string}
+        - label: Right
+          name: right
+          widget: object
+          fields:
+          - {label: Number, name: value, widget: string}
+          - {label: Text, name: label, widget: string}
+    - label: Biographies
+      name: bios
+      widget: object
+      fields:
+      - {label: 'English, short', name: en_short, widget: text}
+      - {label: 'English, medium', name: en_medium, widget: text}
+      - {label: 'English, long', name: en_long, widget: text, hint: Leave an empty line between paragraphs.}
+      - {label: 'Bangla, short', name: bn_short, widget: text}
+      - {label: 'Bangla, medium', name: bn_medium, widget: text}
+      - {label: 'Bangla, long', name: bn_long, widget: text}
+    - label: Quick facts
+      name: facts
+      widget: list
+      fields:
+      - {label: Label, name: label, widget: string}
+      - {label: Value, name: value, widget: string}
+    - label: Speaking and training topics
+      name: topics
+      widget: list
+      hint: Short, top-level topic names, e.g. Leadership, Broadcast Technology.
+      fields:
+      - {label: Topic, name: title, widget: string}
+    - label: Events
+      name: events
+      widget: list
+      hint: Newest first. Trainings, summits, reality shows, conferences, competitions.
+      fields:
+      - {label: Event, name: title, widget: string}
+      - {label: Organiser, name: org, widget: string, required: false}
+      - {label: Your role, name: role, widget: string, required: false, hint: 'Speaker, Trainer, Panelist, Organiser…'}
+      - {label: Date, name: date, widget: string, required: false, hint: 'For example: Mar 2026, or 2023–24'}
+      - {label: Place, name: place, widget: string, required: false}
+      - {label: Description, name: text, widget: text, required: false}
+      - {label: Link, name: url, widget: string, required: false}
+      - {label: Type, name: kind, widget: select, required: false, options: [Training, Summit, Reality show, Conference, Competition, Awards, Workshop, Talk], hint: Shown on the cover}
+      - {label: Photo, name: photo, widget: image, required: false, hint: Cover photo. Leave empty and a cover is drawn in the site design., media_folder: /media-kit/events, public_folder: /media-kit/events}
+      - {label: Photo credit, name: credit, widget: string, required: false, hint: 'Who took or published the photo, e.g. The Business Standard'}
+      - {label: Photo credit link, name: credit_url, widget: string, required: false}
+    - label: Recognition
+      name: recognition
+      widget: list
+      field: {label: Item, name: item, widget: string}
+    - label: Press (as featured in)
+      name: press
+      widget: list
+      required: false
+      hint: Hidden on the page while empty.
+      fields:
+      - {label: Publication, name: name, widget: string}
+      - {label: Headline, name: title, widget: string, required: false}
+      - {label: Link, name: url, widget: string}
+      - {label: Date, name: date, widget: string, required: false}
+    - label: Testimonials
+      name: testimonials
+      widget: list
+      required: false
+      hint: Hidden on the page while empty.
+      fields:
+      - {label: Quote, name: quote, widget: text}
+      - {label: Name, name: name, widget: string}
+      - {label: Role and organisation, name: role, widget: string, required: false}
+    - label: Brand
+      name: brand
+      widget: object
+      fields:
+      - label: Colours
+        name: colours
+        widget: list
+        fields:
+        - {label: Name, name: name, widget: string}
+        - {label: Hex code, name: hex, widget: string}
+      - label: Fonts
+        name: fonts
+        widget: list
+        fields:
+        - {label: Font, name: name, widget: string}
+        - {label: Used for, name: use, widget: string}
+        - {label: Link, name: url, widget: string}
+  - name: utopia
+    label: Utopia SoftTech
+    file: content/utopia.yml
+    view: /utopia/
+    fields:
+    - {label: Studio name, name: name, widget: string}
+    - {label: Founded (year), name: founded, widget: number}
+    - {label: Tagline, name: tagline, widget: string}
+    - {label: About the studio, name: intro, widget: text}
+    - {label: Currency, name: currency, widget: string, default: BDT, hint: 'BDT shows prices as ৳1,20,000'}
+    - {label: Pricing note, name: price_note, widget: string}
+    - label: Services
+      name: services
+      widget: list
+      fields:
+      - {label: Icon, name: icon, widget: select, options: [brand, social, banner, uiux, print, poster, art, apps]}
+      - {label: Service, name: title, widget: string}
+      - {label: Description, name: text, widget: string}
+    - label: Process steps
+      name: process
+      widget: list
+      fields:
+      - {label: Step, name: title, widget: string}
+      - {label: Description, name: text, widget: string}
+    - label: Why choose us
+      name: why
+      widget: list
+      required: false
+      fields:
+      - {label: Point, name: title, widget: string}
+      - {label: Description, name: text, widget: string}
+    - label: Pricing
+      name: pricing
+      widget: list
+      hint: Leave a price empty to show 'Ask for a quote'.
+      fields:
+      - {label: Service group, name: group, widget: string}
+      - label: Packages
+        name: packages
+        widget: list
+        fields:
+        - {label: Package name, name: name, widget: string}
+        - {label: Price (from), name: price, widget: string, required: false, hint: 'Numbers only, e.g. 15000. Empty = Ask for a quote.'}
+        - {label: Per, name: unit, widget: string, required: false, hint: 'Optional, e.g. per post, per month'}
+        - {label: Short description, name: text, widget: string}
+        - {label: Highlight as most chosen, name: featured, widget: boolean, required: false, default: false}
+        - label: What's included
+          name: features
+          widget: list
+          field: {label: Item, name: item, widget: string}
+    - label: FAQ
+      name: faq
+      widget: list
+      required: false
+      fields:
+      - {label: Question, name: q, widget: string}
+      - {label: Answer, name: a, widget: text}
+    - label: Testimonials (happy customers)
+      name: testimonials
+      widget: list
+      required: false
+      hint: Hidden on the page while empty.
+      fields:
+      - {label: Quote, name: quote, widget: text}
+      - {label: Name, name: name, widget: string}
+      - {label: Role and organisation, name: role, widget: string, required: false}
+    - label: Contact
+      name: contact
+      widget: object
+      fields:
+      - {label: Email, name: email, widget: string}
+      - {label: LinkedIn, name: linkedin, widget: string}
+    - label: Quote form
+      name: quote_form
+      widget: object
+      required: false
+      hint: The Get a quote popup. Requests are emailed and saved privately in quote-requests/.
+      fields:
+      - {label: Form endpoint (Apps Script URL), name: endpoint, widget: string, required: false, hint: 'Branded email and a private copy of each request. While empty, requests are emailed through FormSubmit.'}
+      - {label: Inbox for requests, name: email, widget: string}
+      - {label: FormSubmit alias, name: formsubmit, widget: string, required: false, hint: The random string FormSubmit emails you after activation; hides the inbox address.}
+      - {label: Budget ranges, name: budgets, widget: list, hint: A Custom amount option is always added.}
+  - name: landing
+    label: Landing pages
+    label_singular: page
+    folder: content/pages
+    extension: yml
+    fields:
+    - {label: Title, name: title, widget: string}
+    - {label: Short name (breadcrumb), name: short_title, widget: string, required: false, side: true}
+    - {label: Eyebrow, name: eyebrow, widget: string, required: false}
+    - {label: Intro, name: intro, widget: text, required: false}
+    - {label: Search title, name: seo_title, widget: text, required: false, side: true}
+    - {label: Search description, name: seo_description, widget: text, required: false, side: true}
+    - {label: One-line summary for AI assistants, name: ai_summary, widget: string, required: false, side: true}
+    - {label: Share image, name: image, widget: image, required: false, side: true}
+    - label: Sections
+      name: sections
+      widget: list
+      fields:
+      - {label: Anchor, name: id, widget: string, required: false}
+      - {label: Heading, name: heading, widget: string}
+      - {label: Text, name: text, widget: text, hint: 'Leave an empty line between paragraphs. *words* = coloured, **words** = bold, [words](link) = link.', required: false}
+      - {label: Blog posts to list, name: posts, widget: relation, from: content/blog, value: slug, show: title, multiple: true, required: false}
+      - {label: Picture, name: image, widget: image, required: false, media_folder: assets/img/pages}
+      - {label: What the picture shows, name: image_alt, widget: string, required: false}
+      - {label: Hide it, name: hidden, widget: boolean, required: false}
+      required: false
+    - {label: Faq heading, name: faq_heading, widget: string, required: false}
+    - label: Questions and answers
+      name: faq
+      widget: list
+      fields:
+      - {label: Question, name: q, widget: string}
+      - {label: Answer, name: a, widget: text}
+      required: false
+    - {label: Draft (not on the site), name: draft, widget: boolean, required: false, side: true}
+  - name: texts
+    label: Edit any text
+    screen: texts
+- label: Gallery
+  icon: image
+  items:
+  - name: gallery
+    label: Gallery
+    file: content/gallery.yml
+    view: /#gallery
+    fields:
+    - label: Photos
+      label_singular: Photo
+      name: photos
+      widget: list
+      collapsed: true
+      required: false
+      summary: '{{fields.title}}'
+      hint: Add a photo, upload it and write its details. Drag to change the order. The site updates a few minutes after saving.
+      fields:
+      - {label: Photo, name: image, widget: image, media_folder: /gallery/photos, public_folder: /gallery/photos, hint: 'JPG, PNG, WebP or AVIF (export iPhone HEIC photos as JPG first). Smaller copies are made by themselves, without location data'}
+      - {label: Title, name: title, widget: string, required: false, hint: Shown under the photo when it is opened}
+      - {label: Details, name: text, widget: text, required: false, hint: The story of the photo. Leave an empty line to start a new paragraph}
+      - {label: Event or place, name: place, widget: string, required: false, hint: 'For example BYLC Career Expo, Dhaka'}
+      - {label: Date shown, name: when, widget: string, required: false, hint: For example Oct 2023}
+      - {label: Photo credit, name: credit, widget: string, required: false, hint: 'For example Photo: Name'}
+      - {label: Link, name: link, widget: string, required: false, hint: 'Starts with https:// or, for a page of this site, with /'}
+      - {label: Link text, name: link_label, widget: string, required: false, hint: 'Empty: Read more'}
+      - {label: Description for screen readers, name: alt, widget: string, required: false, hint: 'What the photo shows. Empty: the title is used'}
+      - {label: Hide this photo, name: hidden, widget: boolean, required: false, default: false, hint: Keeps the photo here without showing it}
+    - {label: Show the gallery on the home page, name: show, widget: boolean, required: false, default: true}
+    - {label: Small label above the heading, name: eyebrow, widget: string, required: false}
+    - {label: Heading, name: heading, widget: string, required: false}
+    - {label: 'Heading, coloured part', name: accent, widget: string, required: false}
+    - {label: Introduction, name: intro, widget: text, required: false, hint: One or two sentences under the heading}
+    - label: Rows
+      name: rows
+      widget: select
+      required: false
+      default: 3
+      options:
+      - label: '1'
+        value: 1
+      - label: '2'
+        value: 2
+      - label: '3'
+        value: 3
+      - label: '4'
+        value: 4
+    - label: Scrolling speed
+      name: speed
+      widget: select
+      required: false
+      default: normal
+      options:
+      - label: Slow
+        value: slow
+      - label: Normal
+        value: normal
+      - label: Fast
+        value: fast
+- label: Wall of Fame
+  icon: trophy
+  items:
+  - name: wall_of_fame
+    label: Wall of Fame
+    file: content/wall-of-fame.yml
+    view: /wall-of-fame/
+    fields:
+    - {label: Page title, name: title, widget: string}
+    - {label: Introduction, name: intro, widget: text, required: false}
+    - label: Pieces on the wall
+      label_singular: Piece
+      collapsed: true
+      name: pieces
+      widget: list
+      hint: Drag to change the order on the wall. Every photo gets the vintage frame by itself. The site updates a few minutes after saving.
+      required: false
+      typeKey: kind
+      types:
+      - label: Award
+        name: award
+        widget: object
+        summary: '{{fields.title}}'
+        fields:
+        - {label: Award, name: title, widget: string}
+        - {label: Given by, name: by, widget: string, required: false}
+        - {label: Date shown, name: when, widget: string, required: false, hint: For example Oct 2023}
+        - {label: Year, name: year, widget: number, required: false, value_type: int, hint: Used by Newest first and Oldest first}
+        - {label: Medal, name: medal, widget: select, required: false, options: [gold, silver, bronze], hint: 'Empty: a violet star'}
+        - {label: Text on the medal, name: place, widget: string, required: false, hint: For example 1st}
+        - {label: Story, name: text, widget: text, required: false, hint: 'One to three sentences, shown when the piece is opened'}
+        - {label: Photo or scan, name: image, widget: image, required: false, media_folder: /wall-of-fame/photos, public_folder: /wall-of-fame/photos, hint: 'Framed automatically. Shown to the public: cover ID numbers, addresses and birth dates first'}
+        - {label: Photo credit, name: credit, widget: string, required: false}
+        - {label: Proof link, name: link, widget: string, required: false, hint: For example the certificate's verification page}
+        - {label: Link text, name: link_label, widget: string, required: false, hint: 'Empty: See the proof'}
+        - {label: Stop on the tour, name: highlight, widget: boolean, required: false, default: false}
+        - {label: Hide from the wall, name: hidden, widget: boolean, required: false, default: false, hint: Keeps the piece here without showing it}
+      - label: Certificate
+        name: certificate
+        widget: object
+        summary: '{{fields.title}}'
+        fields:
+        - {label: Course or certificate, name: title, widget: string}
+        - {label: Given by, name: by, widget: string, required: false}
+        - {label: Date shown, name: when, widget: string, required: false, hint: For example Oct 2023}
+        - {label: Year, name: year, widget: number, required: false, value_type: int, hint: Used by Newest first and Oldest first}
+        - {label: Story, name: text, widget: text, required: false, hint: 'One to three sentences, shown when the piece is opened'}
+        - {label: Scan of the certificate, name: image, widget: image, required: false, media_folder: /wall-of-fame/photos, public_folder: /wall-of-fame/photos, hint: 'Framed automatically. Shown to the public: cover ID numbers, addresses and birth dates first'}
+        - {label: Photo credit, name: credit, widget: string, required: false}
+        - {label: Proof link, name: link, widget: string, required: false, hint: For example the certificate's verification page}
+        - {label: Link text, name: link_label, widget: string, required: false, hint: 'Empty: See the proof'}
+        - {label: Stop on the tour, name: highlight, widget: boolean, required: false, default: false}
+        - {label: Hide from the wall, name: hidden, widget: boolean, required: false, default: false, hint: Keeps the piece here without showing it}
+      - label: Research paper
+        name: research
+        widget: object
+        summary: '{{fields.title}}'
+        fields:
+        - {label: Paper title, name: title, widget: string}
+        - {label: Authors, name: by, widget: string, required: false}
+        - {label: Date shown, name: when, widget: string, required: false, hint: For example Oct 2023}
+        - {label: Year, name: year, widget: number, required: false, value_type: int, hint: Used by Newest first and Oldest first}
+        - {label: Story, name: text, widget: text, required: false, hint: 'One to three sentences, shown when the piece is opened'}
+        - {label: Picture, name: image, widget: image, required: false, media_folder: /wall-of-fame/photos, public_folder: /wall-of-fame/photos, hint: 'Framed automatically. Shown to the public: cover ID numbers, addresses and birth dates first'}
+        - {label: Photo credit, name: credit, widget: string, required: false}
+        - {label: Proof link, name: link, widget: string, required: false, hint: For example the certificate's verification page}
+        - {label: Link text, name: link_label, widget: string, required: false, hint: 'Empty: See the proof'}
+        - {label: Stop on the tour, name: highlight, widget: boolean, required: false, default: false}
+        - {label: Hide from the wall, name: hidden, widget: boolean, required: false, default: false, hint: Keeps the piece here without showing it}
+      - label: Leadership role
+        name: role
+        widget: object
+        summary: '{{fields.title}}'
+        fields:
+        - {label: Role, name: title, widget: string}
+        - {label: Organisation, name: by, widget: string, required: false}
+        - {label: Date shown, name: when, widget: string, required: false, hint: For example Oct 2023}
+        - {label: Year, name: year, widget: number, required: false, value_type: int, hint: Used by Newest first and Oldest first}
+        - {label: Story, name: text, widget: text, required: false, hint: 'One to three sentences, shown when the piece is opened'}
+        - {label: Picture, name: image, widget: image, required: false, media_folder: /wall-of-fame/photos, public_folder: /wall-of-fame/photos, hint: 'Framed automatically. Shown to the public: cover ID numbers, addresses and birth dates first'}
+        - {label: Photo credit, name: credit, widget: string, required: false}
+        - {label: Proof link, name: link, widget: string, required: false, hint: For example the certificate's verification page}
+        - {label: Link text, name: link_label, widget: string, required: false, hint: 'Empty: See the proof'}
+        - {label: Stop on the tour, name: highlight, widget: boolean, required: false, default: false}
+        - {label: Hide from the wall, name: hidden, widget: boolean, required: false, default: false, hint: Keeps the piece here without showing it}
+      - label: Milestone
+        name: milestone
+        widget: object
+        summary: '{{fields.title}}'
+        fields:
+        - {label: Big number, name: number, widget: string, hint: For example 800+}
+        - {label: What it counts, name: title, widget: string}
+        - {label: Organisation, name: by, widget: string, required: false}
+        - {label: Date shown, name: when, widget: string, required: false, hint: For example Oct 2023}
+        - {label: Year, name: year, widget: number, required: false, value_type: int, hint: Used by Newest first and Oldest first}
+        - {label: Story, name: text, widget: text, required: false, hint: 'One to three sentences, shown when the piece is opened'}
+        - {label: Picture, name: image, widget: image, required: false, media_folder: /wall-of-fame/photos, public_folder: /wall-of-fame/photos, hint: 'Framed automatically. Shown to the public: cover ID numbers, addresses and birth dates first'}
+        - {label: Photo credit, name: credit, widget: string, required: false}
+        - {label: Proof link, name: link, widget: string, required: false, hint: For example the certificate's verification page}
+        - {label: Link text, name: link_label, widget: string, required: false, hint: 'Empty: See the proof'}
+        - {label: Stop on the tour, name: highlight, widget: boolean, required: false, default: false}
+        - {label: Hide from the wall, name: hidden, widget: boolean, required: false, default: false, hint: Keeps the piece here without showing it}
+      - label: Photo
+        name: photo
+        widget: object
+        summary: '{{fields.title}}'
+        fields:
+        - {label: Caption, name: title, widget: string, hint: Shown on the brass name plate}
+        - {label: Photo, name: image, widget: image, media_folder: /wall-of-fame/photos, public_folder: /wall-of-fame/photos, hint: 'Framed automatically. Shown to the public: cover ID numbers, addresses and birth dates first'}
+        - {label: Event or place, name: by, widget: string, required: false}
+        - {label: Date shown, name: when, widget: string, required: false, hint: For example Oct 2023}
+        - {label: Year, name: year, widget: number, required: false, value_type: int, hint: Used by Newest first and Oldest first}
+        - {label: Story, name: text, widget: text, required: false, hint: 'One to three sentences, shown when the piece is opened'}
+        - {label: Photo credit, name: credit, widget: string, required: false}
+        - {label: Proof link, name: link, widget: string, required: false, hint: For example the certificate's verification page}
+        - {label: Link text, name: link_label, widget: string, required: false, hint: 'Empty: See the proof'}
+        - {label: Stop on the tour, name: highlight, widget: boolean, required: false, default: false}
+        - {label: Hide from the wall, name: hidden, widget: boolean, required: false, default: false, hint: Keeps the piece here without showing it}
+      - label: Note
+        name: note
+        widget: object
+        summary: '{{fields.title}}'
+        fields:
+        - {label: The note itself, name: title, widget: string, hint: 'A line, quote or thought'}
+        - {label: From, name: by, widget: string, required: false}
+        - {label: Date shown, name: when, widget: string, required: false, hint: For example Oct 2023}
+        - {label: Year, name: year, widget: number, required: false, value_type: int, hint: Used by Newest first and Oldest first}
+        - {label: Story, name: text, widget: text, required: false, hint: 'One to three sentences, shown when the piece is opened'}
+        - {label: Picture, name: image, widget: image, required: false, media_folder: /wall-of-fame/photos, public_folder: /wall-of-fame/photos, hint: 'Framed automatically. Shown to the public: cover ID numbers, addresses and birth dates first'}
+        - {label: Photo credit, name: credit, widget: string, required: false}
+        - {label: Proof link, name: link, widget: string, required: false, hint: For example the certificate's verification page}
+        - {label: Link text, name: link_label, widget: string, required: false, hint: 'Empty: See the proof'}
+        - {label: Stop on the tour, name: highlight, widget: boolean, required: false, default: false}
+        - {label: Hide from the wall, name: hidden, widget: boolean, required: false, default: false, hint: Keeps the piece here without showing it}
+    - label: Buttons and options
+      name: options
+      widget: object
+      collapsed: true
+      required: false
+      fields:
+      - label: Order visitors see first
+        name: order
+        widget: select
+        required: false
+        default: wall
+        options:
+        - label: As hung
+          value: wall
+        - label: Newest first
+          value: new
+        - label: Oldest first
+          value: old
+      - {label: Show the tour button, name: tour, widget: boolean, required: false, default: true, hint: 'The tour visits every piece marked as a stop, oldest first'}
+      - {label: Tour button text, name: tour_label, widget: string, required: false}
+      - {label: Show the random button, name: random, widget: boolean, required: false, default: true}
+      - {label: Random button text, name: random_label, widget: string, required: false}
+      - {label: Hang loose photos, name: loose_photos, widget: boolean, required: false, default: true, hint: 'Adds photos from the wall-of-fame/photos folder that no piece uses, named after the file'}
+      - {label: Show GitHub badges, name: github_badges, widget: boolean, required: false, default: true}
+    - label: Names of the groups
+      name: labels
+      widget: object
+      collapsed: true
+      required: false
+      fields:
+      - label: Awards
+        name: award
+        widget: object
+        collapsed: true
+        fields:
+        - {label: On one piece, name: one, widget: string, required: false}
+        - {label: On the filter button, name: many, widget: string, required: false}
+      - label: Certificates
+        name: certificate
+        widget: object
+        collapsed: true
+        fields:
+        - {label: On one piece, name: one, widget: string, required: false}
+        - {label: On the filter button, name: many, widget: string, required: false}
+      - label: Research
+        name: research
+        widget: object
+        collapsed: true
+        fields:
+        - {label: On one piece, name: one, widget: string, required: false}
+        - {label: On the filter button, name: many, widget: string, required: false}
+      - label: Leadership
+        name: role
+        widget: object
+        collapsed: true
+        fields:
+        - {label: On one piece, name: one, widget: string, required: false}
+        - {label: On the filter button, name: many, widget: string, required: false}
+      - label: Milestones
+        name: milestone
+        widget: object
+        collapsed: true
+        fields:
+        - {label: On one piece, name: one, widget: string, required: false}
+        - {label: On the filter button, name: many, widget: string, required: false}
+      - label: Photos
+        name: photo
+        widget: object
+        collapsed: true
+        fields:
+        - {label: On one piece, name: one, widget: string, required: false}
+        - {label: On the filter button, name: many, widget: string, required: false}
+      - label: Notes
+        name: note
+        widget: object
+        collapsed: true
+        fields:
+        - {label: On one piece, name: one, widget: string, required: false}
+        - {label: On the filter button, name: many, widget: string, required: false}
+      - label: GitHub badges
+        name: badge
+        widget: object
+        collapsed: true
+        fields:
+        - {label: On one piece, name: one, widget: string, required: false}
+        - {label: On the filter button, name: many, widget: string, required: false}
+    - label: Certificate for visitors
+      name: visitor_certificate
+      widget: object
+      collapsed: true
+      required: false
+      fields:
+      - {label: Offer it, name: show, widget: boolean, required: false, default: true}
+      - {label: Pieces to open first, name: pieces_needed, widget: number, required: false, value_type: int, min: 1, default: 10}
+      - {label: Popup heading, name: heading, widget: string, required: false}
+      - {label: Popup text, name: text, widget: text, required: false}
+      - {label: Certificate title, name: title, widget: string, required: false}
+      - {label: Line above the name, name: line, widget: string, required: false}
+    - label: Closing line
+      name: closing
+      widget: object
+      collapsed: true
+      required: false
+      fields:
+      - {label: Text, name: text, widget: string, required: false}
+      - label: Links
+        label_singular: Link
+        name: links
+        widget: list
+        required: false
+        summary: '{{fields.label}}'
+        fields:
+        - {label: Text, name: label, widget: string}
+        - {label: Address, name: url, widget: string, hint: '/about/ or https://...'}
+    - label: Search and sharing
+      name: seo
+      widget: object
+      collapsed: true
+      required: false
+      fields:
+      - {label: Search title, name: title, widget: string, required: false, hint: Under 60 characters}
+      - {label: Search description, name: description, widget: text, required: false, hint: 140 to 160 characters}
+      - {label: Picture for shared links, name: image, widget: image, required: false, media_folder: /wall-of-fame/share, public_folder: /wall-of-fame/share, hint: 1200 x 630}
+- label: Designs
+  icon: palette
+  items:
+  - name: designs
+    label: Designs
+    file: content/designs.yml
+    view: /#designs
+    fields:
+    - label: Projects
+      name: projects
+      widget: list
+      fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Category, name: category, widget: relation, from: content/designs.yml, list: categories, value: id, show: name}
+      - {label: Source, name: source, widget: select, options: [Behance, Dribbble]}
+      - {label: Link, name: link, widget: text}
+      - {label: Image, name: image, widget: image, media_folder: showcase/img/work/uploads, hint: Upload the full-size picture; the small one for the grid is made by itself.}
+      - {label: Hide it, name: hidden, widget: boolean, required: false}
+    - label: Categories
+      name: categories
+      widget: list
+      fields:
+      - {label: Id, name: id, widget: string, hint: Small letters without spaces.}
+      - {label: Name, name: name, widget: string}
+    - label: Dribbble preview
+      name: dribbble
+      widget: list
+      fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Link, name: link, widget: text}
+      - {label: Image, name: image, widget: image, media_folder: showcase/img/work/uploads}
+- label: Apps
+  icon: device-mobile
+  items:
+  - name: apps
+    label: Apps
+    file: content/apps.yml
+    view: /apps/
+    fields:
+    - label: App cards on the home page
+      name: cards
+      widget: list
+      fields:
+      - {label: Name, name: name, widget: string}
+      - {label: Tag, name: tag, widget: string}
+      - {label: Tagline, name: tagline, widget: string}
+      - {label: Text, name: text, widget: text}
+      - {label: Chips, name: chips, widget: list}
+      - {label: Page address, name: page, widget: string, hint: /repository-name/ for an app with its own GitHub page.}
+      - {label: Look, name: look, widget: select, options: [phones, phones on lime, phones on green, browser window]}
+      - label: 'Screenshots (phones: two)'
+        name: screens
+        widget: list
+        field: {label: Picture, name: item, widget: image, media_folder: showcase/img/apps}
+        required: false
+      - {label: Button, name: button, widget: string}
+      - {label: Button link, name: button_link, widget: text}
+      - {label: Image, name: image, widget: image, media_folder: showcase/img/apps, hint: For the browser window look., required: false}
+      - {label: Runs in the browser, name: web_app, widget: boolean, required: false}
+      - {label: Hide it, name: hidden, widget: boolean, required: false}
+    - label: More apps (small tiles)
+      name: more
+      widget: list
+      fields:
+      - {label: Name, name: name, widget: string}
+      - {label: Text, name: text, widget: text}
+      - {label: Image, name: image, widget: image, media_folder: showcase/img/apps}
+      - {label: Link, name: link, widget: string}
+      - {label: Tag, name: tag, widget: string}
+      - {label: Wide picture, name: wide, widget: boolean, required: false}
+      - {label: Hide it, name: hidden, widget: boolean, required: false}
+    - label: Web apps (texts for search and the Apps page)
+      name: web_apps
+      widget: list
+      fields:
+      - {label: Id, name: id, widget: string}
+      - {label: Name, name: name, widget: string}
+      - {label: Title, name: title, widget: string}
+      - {label: Text, name: text, widget: text}
+      - {label: Image alt, name: image_alt, widget: string}
+      - {label: Link, name: link, widget: string, required: false}
+    - label: Names in the menu
+      name: menu_names
+      widget: list
+      fields:
+      - {label: GitHub repository, name: repo, widget: string}
+      - {label: Name, name: name, widget: string}
+      - {label: Menu column, name: platform, widget: select, options: [android, windows], required: false, hint: Only when it lands in the wrong column.}
+    - {label: Repositories never shown, name: never_list, widget: list}
+    - label: Apps page
+      name: page
+      widget: object
+      fields:
+      - {label: Eyebrow, name: eyebrow, widget: string}
+      - {label: Heading, name: heading, widget: string}
+      - {label: Text, name: text, widget: text}
+      - {label: Search title, name: seo_title, widget: string}
+      - {label: Search description, name: seo_description, widget: text}
+      - label: Banners
+        name: banners
+        widget: list
+        fields:
+        - {label: Title, name: title, widget: string}
+        - {label: Text, name: text, widget: text}
+        - {label: Button, name: button, widget: string}
+        - {label: Link, name: link, widget: string}
+      collapsed: true
+- label: Shop
+  icon: storefront
+  items:
+  - name: shop
+    label: Shop
+    file: content/shop.yml
+    view: /shop/
+    fields:
+    - label: Products
+      name: products
+      widget: list
+      summary: '{{fields.title}}'
+      fields:
+      - {label: Id (no spaces), name: id, widget: string}
+      - {label: Category, name: category, widget: select, options: [designs, merch, ebooks]}
+      - {label: Title, name: title, widget: string}
+      - {label: Short description, name: summary, widget: text}
+      - {label: Price (number only), name: price, widget: number}
+      - {label: 'Badge (Bestseller, New, Limited)', name: badge, widget: string, required: false}
+      - {label: Format or delivery line, name: format, widget: string, required: false}
+      - {label: Photo (replaces the drawn cover), name: image, widget: image, required: false}
+      - label: More photos (shown as thumbnails on the product page)
+        name: gallery
+        widget: list
+        field: {label: Photo, name: g, widget: image}
+        required: false
+      - {label: Full description for the product page (blank line between paragraphs), name: description, widget: text, required: false}
+      - label: Reasons to buy (replaces the default three lines)
+        name: perks
+        widget: list
+        field: {label: Line, name: l, widget: string}
+        required: false
+      - {label: Drawn cover, name: art, widget: select, options: [kit, social, deck, poster, tee, mug, stickers, tote, book], required: false}
+      - label: Cover colours (two hex codes)
+        name: colors
+        widget: list
+        field: {label: Colour, name: c, widget: string}
+        required: false
+      - label: Choice for the buyer (size, licence)
+        name: options
+        widget: object
+        required: false
+        fields:
+        - {label: Label, name: label, widget: string}
+        - label: Choices
+          name: values
+          widget: list
+          field: {label: Choice, name: v, widget: string}
+      - label: Details (bullet points)
+        name: details
+        widget: list
+        field: {label: Point, name: d, widget: string}
+        required: false
+      - {label: Status, name: status, widget: select, options: [live, draft], default: live, hint: draft hides the product}
+      - {label: Regular price, name: list_price, widget: number, required: false, hint: Shown crossed out beside the price.}
+      - {label: Pre-order, name: preorder, widget: boolean, required: false}
+      - {label: Sent by courier, name: physical, widget: boolean, required: false}
+      - {label: Added on, name: added, widget: datetime, format: YYYY-MM-DD, required: false, hint: Subscribers are told about products with a date.}
+      - label: Sample pages
+        name: preview
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+        - {label: Folder, name: dir, widget: string}
+        - {label: Number of pages, name: count, widget: number}
+        - {label: File type, name: ext, widget: string}
+    - {label: Page title, name: title, widget: string}
+    - {label: Small label above the heading, name: eyebrow, widget: string}
+    - {label: Heading, name: heading, widget: string}
+    - {label: Intro, name: intro, widget: text}
+    - {label: Currency symbol, name: currency, widget: string, default: ৳}
+    - {label: Orders server (Apps Script web app URL), name: orders_endpoint, widget: string, hint: The same URL as the games leaderboard}
+    - label: Payment methods
+      name: payment_methods
+      widget: list
+      field: {label: Method, name: m, widget: string}
+    - {label: Delivery note, name: delivery_note, widget: text}
+    - label: Ordering steps
+      name: steps
+      widget: list
+      fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Text, name: text, widget: text}
+    - label: Questions
+      name: faq
+      widget: list
+      fields:
+      - {label: Question, name: q, widget: string}
+      - {label: Answer, name: a, widget: text}
+    - label: Categories
+      name: categories
+      widget: list
+      fields:
+      - {label: 'Id (designs, merch or ebooks)', name: id, widget: string}
+      - {label: Name, name: label, widget: string}
+      - {label: Short line, name: blurb, widget: string}
+    - label: Delivery choices
+      name: delivery
+      widget: list
+      fields:
+      - {label: Id, name: id, widget: string}
+      - {label: Name, name: label, widget: string}
+      - {label: By, name: via, widget: string}
+      - {label: Fee, name: fee, widget: number}
+    - label: Pop-up of the shop
+      name: popup
+      widget: object
+      required: false
+      hint: Shown once a day. Clear the product to switch it off.
+      fields:
+      - {label: Product id, name: product, required: false, widget: relation, from: content/shop.yml, list: products, value: id, show: title}
+      - {label: Picture, name: image, widget: image, required: false}
+      - {label: Small label, name: eyebrow, widget: string, required: false}
+      - {label: Headline, name: headline, widget: string, required: false}
+      - {label: Text, name: text, widget: text, required: false}
+      - {label: Button, name: cta, widget: string, required: false}
+- label: Events
+  icon: calendar
+  items:
+  - name: events
+    label: Events
+    file: content/events.yml
+    view: /events/
+    fields:
+    - {label: Page title, name: title, widget: string}
+    - {label: Introduction, name: intro, widget: text}
+    - label: Events
+      name: events
+      widget: list
+      required: false
+      summary: '{{fields.title}} ({{fields.status}})'
+      fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Web address (slug), name: slug, widget: string, hint: 'Lower-case letters, numbers and dashes. Do not change it after people registered.'}
+      - {label: Type, name: type, widget: string, required: false, hint: 'Workshop, Meetup, Webinar, Talk'}
+      - {label: Status, name: status, widget: select, options: [published, draft, cancelled], default: published}
+      - {label: Start (Dhaka time), name: start, widget: string, hint: '2026-12-20 10:00'}
+      - {label: End (Dhaka time), name: end, widget: string, required: false, hint: '2026-12-20 13:00'}
+      - {label: Mode, name: mode, widget: select, options: [in-person, online, hybrid], default: in-person}
+      - {label: Venue, name: venue, widget: string, required: false}
+      - {label: Address, name: address, widget: string, required: false}
+      - {label: Online link, name: online_url, widget: string, required: false, hint: Sent only in the confirmation email}
+      - {label: Price, name: price, widget: string, required: false, hint: 'Free, or for example BDT 500'}
+      - {label: Payment note, name: price_note, widget: string, required: false}
+      - {label: Capacity, name: capacity, widget: number, value_type: int, default: 0, hint: '0 = unlimited. When full, people join the waiting list.'}
+      - {label: Registration, name: registration, widget: select, options: [open, closed], default: open}
+      - {label: Registration deadline, name: deadline, widget: string, required: false, hint: '2026-12-18 18:00'}
+      - {label: Short summary, name: summary, widget: text}
+      - {label: Description, name: description, widget: markdown, required: false}
+      - {label: 'Cover (16:9)', name: cover, widget: image, required: false, media_folder: /events/media, public_folder: /events/media}
+  - name: event_forms
+    label: Registration forms
+    file: content/event-forms.yml
+    view: /events/
+    fields:
+    - label: Defaults for every form
+      name: defaults
+      widget: object
+      fields:
+      - {label: Form heading, name: title, widget: string, default: Register for this event}
+      - {label: Button text, name: button, widget: string, default: Register}
+      - {label: Consent line, name: consent, widget: string}
+      - {label: Message after sign-up, name: success, widget: text, required: false, hint: 'Added to the confirmation shown on screen, e.g. what happens next.'}
+      - label: Fixed fields
+        name: fields
+        widget: list
+        required: false
+        summary: '{{fields.id}}: {{fields.label}}'
+        hint: name and email are always shown and required. For the others you can rename, hide or make optional.
+        fields:
+        - {label: Field, name: id, widget: select, options: [name, email, phone, org, guests]}
+        - {label: Label, name: label, widget: string, required: false}
+        - {label: Placeholder, name: placeholder, widget: string, required: false}
+        - {label: Show this field, name: enabled, widget: boolean, default: true}
+        - {label: Required, name: required, widget: boolean, default: false}
+    - label: Forms by event
+      name: forms
+      widget: list
+      required: false
+      summary: '{{fields.event}}'
+      fields:
+      - {label: Event, name: event, widget: relation, from: content/events.yml, list: events, value: slug, show: title}
+      - {label: Form heading, name: title, widget: string, required: false}
+      - {label: Button text, name: button, widget: string, required: false}
+      - {label: Consent line, name: consent, widget: string, required: false}
+      - {label: Message after sign-up, name: success, widget: text, required: false}
+      - label: Fixed fields for this event
+        name: fields
+        widget: list
+        required: false
+        summary: '{{fields.id}}'
+        fields:
+        - {label: Field, name: id, widget: select, options: [name, email, phone, org, guests]}
+        - {label: Label, name: label, widget: string, required: false}
+        - {label: Placeholder, name: placeholder, widget: string, required: false}
+        - {label: Show this field, name: enabled, widget: boolean, default: true}
+        - {label: Required, name: required, widget: boolean, default: false}
+      - label: Extra questions
+        name: questions
+        widget: list
+        required: false
+        summary: '{{fields.label}} ({{fields.type}})'
+        fields:
+        - {label: Id, name: id, widget: string, hint: 'A short name without spaces, e.g. city. Keep it once people registered.'}
+        - {label: Question, name: label, widget: string}
+        - {label: Type, name: type, widget: select, options: [text, textarea, select, radio, checkboxes, checkbox, number, date, url], default: text}
+        - {label: 'Options (select, radio, checkboxes)', name: options, widget: list, required: false}
+        - {label: Help text, name: help, widget: string, required: false}
+        - {label: Required, name: required, widget: boolean, default: false}
+- label: Games
+  icon: game-controller
+  items:
+  - name: games
+    label: Games
+    file: content/games.yml
+    view: /games/
+    fields:
+    - {label: Page title, name: title, widget: string}
+    - {label: Introduction, name: intro, widget: text}
+    - {label: Leaderboard server (Apps Script URL), name: leaderboard, widget: string, required: false, hint: 'The web app URL from tools/apps-script/README.md. While empty, players see only their own results on their device.'}
+    - label: Games
+      name: games
+      widget: list
+      required: false
+      summary: '{{fields.title}} ({{fields.status}})'
+      fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Genre, name: genre, widget: string, required: false, hint: 'For example Arcade, Puzzle, Quiz'}
+      - {label: Short summary, name: summary, widget: text}
+      - {label: 'Cover (16:9)', name: cover, widget: image, required: false, media_folder: /games/media, public_folder: /games/media}
+      - {label: Play link, name: url, widget: string, required: false, hint: 'Where the game plays, e.g. /games/my-game/ or a full https:// address'}
+      - {label: Status, name: status, widget: select, options: [live, soon], default: soon}
+      - {label: Has its own score board, name: standalone, widget: boolean, required: false}
+- label: Appearance
+  icon: paint-brush
+  items:
+  - name: menu
+    label: Menu
+    file: content/site.yml
+    view: /
+    only:
+    - menu
+    fields:
+    - label: Menu
+      name: menu
+      widget: object
+      fields:
+      - label: Items
+        name: items
+        widget: list
+        fields:
+        - {label: Label, name: label, widget: string}
+        - {label: Link, name: link, widget: string, hint: '#about is a section of the home page, /blog/ a page, cv the CV.'}
+        - label: Submenu
+          name: children
+          widget: list
+          fields:
+          - {label: Label, name: label, widget: string}
+          - {label: Link, name: link, widget: string}
+          required: false
+        - {label: Fills itself with, name: fill, widget: select, options: [apps, blog], hint: 'apps lists the released apps, blog the topics.', required: false}
+        - {label: Hide it, name: hidden, widget: boolean, required: false}
+      - {label: Button, name: button, widget: string}
+      - {label: Button link, name: button_link, widget: string}
+      - {label: Android title, name: android_title, widget: string}
+      - {label: Windows title, name: windows_title, widget: string}
+      - {label: Web title, name: web_title, widget: string}
+      - label: Web apps
+        name: web_apps
+        widget: list
+        fields:
+        - {label: Label, name: label, widget: string}
+        - {label: Link, name: link, widget: string}
+      - {label: Games title, name: games_title, widget: string}
+      - label: Games
+        name: games
+        widget: list
+        fields:
+        - {label: Label, name: label, widget: string}
+        - {label: Link, name: link, widget: string}
+      - {label: Games all, name: games_all, widget: string}
+  - name: contact
+    label: Contact block
+    file: content/site.yml
+    view: /#contact
+    only:
+    - contact
+    fields:
+    - label: Contact
+      name: contact
+      widget: object
+      fields:
+      - {label: Heading, name: heading, widget: string, hint: '*words* = coloured, **words** = bold, [words](link) = link.'}
+      - {label: Text, name: text, widget: text, hint: '*words* = coloured, **words** = bold, [words](link) = link.'}
+      - {label: Linkedin button, name: linkedin_button, widget: string}
+      - {label: Download button, name: download_button, widget: string}
+      - {label: Preview button, name: preview_button, widget: string}
+  - name: footer
+    label: Footer
+    file: content/site.yml
+    view: /
+    only:
+    - footer
+    fields:
+    - label: Footer
+      name: footer
+      widget: object
+      fields:
+      - {label: Line, name: line, widget: string}
+      - {label: Text, name: text, widget: text}
+      - {label: Place, name: place, widget: string}
+      - label: Columns
+        name: columns
+        widget: list
+        fields:
+        - {label: Title, name: title, widget: string}
+        - label: Links
+          name: links
+          widget: list
+          fields:
+          - {label: Label, name: label, widget: string}
+          - {label: Link, name: link, widget: string}
+        - {label: Hide it, name: hidden, widget: boolean, required: false}
+      - {label: Newsletter title, name: newsletter_title, widget: string}
+      - {label: Newsletter text, name: newsletter_text, widget: string}
+      - {label: Newsletter button, name: newsletter_button, widget: string}
+      - {label: Copyright, name: copyright, widget: string}
+- label: Settings
+  icon: gear
+  items:
+  - name: settings
+    label: Site and profile
+    file: content/site.yml
+    view: /
+    only:
+    - person
+    - design_since
+    - cv
+    - cv_note
+    - profiles
+    fields:
+    - label: Person
+      name: person
+      widget: object
+      fields:
+      - {label: Name, name: name, widget: string}
+      - {label: Given name, name: given_name, widget: string}
+      - {label: Family name, name: family_name, widget: string}
+      - {label: Also known as, name: also_known_as, widget: list}
+      - {label: Email, name: email, widget: string}
+      - {label: Job, name: job, widget: text}
+      - {label: Description, name: description, widget: text, hint: 'Read by Google and AI assistants, on every page.'}
+      - {label: Image, name: image, widget: image}
+      - {label: City, name: city, widget: string}
+      - {label: Country code, name: country_code, widget: string}
+      - {label: Country, name: country, widget: string}
+      - {label: School, name: school, widget: text}
+      - label: Works for
+        name: works_for
+        widget: list
+        fields:
+        - {label: Name, name: name, widget: string}
+        - {label: Address, name: url, widget: string, required: false}
+      - label: Occupations
+        name: occupations
+        widget: list
+        fields:
+        - {label: Name, name: name, widget: string}
+        - {label: City, name: city, widget: string, required: false}
+        - {label: Skills, name: skills, widget: text}
+      - {label: Subjects you know, name: knows_about, widget: list}
+    - {label: Design work since (year), name: design_since, widget: number}
+    - {label: CV file (PDF), name: cv, widget: file, media_folder: cv, hint: A new PDF gets its preview pictures by itself.}
+    - {label: CV version note, name: cv_note, widget: string}
+    - label: Profiles
+      name: profiles
+      widget: list
+      fields:
+      - {label: Icon, name: icon, widget: select, options: [behance, dribbble, linkedin, github]}
+      - {label: Name, name: name, widget: string}
+      - {label: Address, name: url, widget: string}
+      - {label: Hide it, name: hidden, widget: boolean, required: false}
+  - name: quotes
+    label: Price quotes (private)
+    file: content/quotes.yml
+    fields:
+    - label: Company
+      name: company
+      widget: object
+      fields:
+      - {label: Name, name: name, widget: string}
+      - {label: Founder, name: founder, widget: string}
+      - {label: Role, name: role, widget: string}
+      - {label: Email, name: email, widget: string}
+      - {label: Phone, name: phone, widget: string}
+      - {label: Whatsapp, name: whatsapp, widget: string}
+      - {label: Address, name: address, widget: string}
+      - {label: Website, name: website, widget: string}
+      - {label: Linkedin, name: linkedin, widget: string}
+    - label: Rates
+      name: rates
+      widget: object
+      fields:
+      - {label: USD, name: USD, widget: number}
+      - {label: EUR, name: EUR, widget: number}
+    - {label: Valid days, name: valid_days, widget: number}
+    - label: Payment terms
+      name: payment_terms
+      widget: list
+      field: {label: Text, name: item, widget: text}
+    - label: Terms
+      name: terms
+      widget: list
+      field: {label: Text, name: item, widget: text}
+    - label: Groups
+      name: groups
+      widget: object
+      fields:
+      - label: Brand identity
+        name: Brand identity
+        widget: object
+        fields:
+        - label: Addons
+          name: addons
+          widget: list
+          fields:
+          - {label: Name, name: name, widget: string}
+          - {label: Price (BDT), name: bdt, widget: number, required: false}
+          - {label: Percent, name: percent, widget: number, required: false}
+      - label: Social media and campaigns
+        name: Social media and campaigns
+        widget: object
+        fields:
+        - label: Addons
+          name: addons
+          widget: list
+          fields:
+          - {label: Name, name: name, widget: string}
+          - {label: Price (BDT), name: bdt, widget: number, required: false}
+          - {label: Unit, name: unit, widget: string, required: false}
+          - {label: Percent, name: percent, widget: number, required: false}
+      - label: Websites, apps and tools
+        name: Websites, apps and tools
+        widget: object
+        fields:
+        - label: Addons
+          name: addons
+          widget: list
+          fields:
+          - {label: Name, name: name, widget: string}
+          - {label: Price (BDT), name: bdt, widget: number, required: false}
+          - {label: Unit, name: unit, widget: string, required: false}
+          - {label: Percent, name: percent, widget: number, required: false}
+      - label: E-commerce websites
+        name: E-commerce websites
+        widget: object
+        fields:
+        - label: Addons
+          name: addons
+          widget: list
+          fields:
+          - {label: Name, name: name, widget: string}
+          - {label: Price (BDT), name: bdt, widget: number, required: false}
+          - {label: Unit, name: unit, widget: string, required: false}
+          - {label: Percent, name: percent, widget: number, required: false}
+    - label: Packages
+      name: packages
+      widget: list
+      fields:
+      - {label: Group, name: group, widget: string}
+      - {label: Name, name: name, widget: string}
+      - {label: Price (BDT), name: bdt, widget: number}
+      - {label: Timeline, name: timeline, widget: string}
+      - {label: Revisions, name: revisions, widget: string}
+      - {label: Scope, name: scope, widget: text}
+      - {label: Deliverables, name: deliverables, widget: list}
+      - {label: Unit, name: unit, widget: string, required: false}

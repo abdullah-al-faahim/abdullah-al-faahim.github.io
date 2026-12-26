@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Building Offline-First Apps for Bangladesh · Abdullah Al Fahim</title>
+  <meta name="description" content="Why my apps work without the internet, keep data on the phone and speak Bangla first, and the design and engineering choices that follow." />
+  <meta name="author" content="Abdullah Al Fahim" />
+  <meta name="theme-color" content="#1e066f" />
+  <link rel="canonical" href="https://abdullahalfahim.bd/blog/offline-first-apps-bangladesh/" />
+  <link rel="me" href="https://behance.net/hire-fahim" />
+  <link rel="me" href="https://dribbble.com/hire-fahim" />
+  <link rel="me" href="https://linkedin.com/in/abdullah-al-fahim" />
+  <link rel="me" href="https://github.com/abdullah-al-faahim" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Abdullah Al Fahim" />
+  <meta property="og:url" content="https://abdullahalfahim.bd/blog/offline-first-apps-bangladesh/" />
+  <meta property="og:title" content="Building Offline-First Apps for Bangladesh · Abdullah Al Fahim" />
+  <meta property="og:description" content="Why my apps work without the internet, keep data on the phone and speak Bangla first, and the design and engineering choices that follow." />
+  <meta property="og:image" content="https://abdullahalfahim.bd/blog/media/covers/offline-first-apps-bangladesh.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Building Offline-First Apps for Bangladesh, a post by Abdullah Al Fahim" />
+  <meta name="twitter:image:alt" content="Building Offline-First Apps for Bangladesh, a post by Abdullah Al Fahim" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Building Offline-First Apps for Bangladesh · Abdullah Al Fahim" />
+  <meta name="twitter:description" content="Why my apps work without the internet, keep data on the phone and speak Bangla first, and the design and engineering choices that follow." />
+  <meta name="twitter:image" content="https://abdullahalfahim.bd/blog/media/covers/offline-first-apps-bangladesh.jpg" />
+  <meta property="article:published_time" content="2026-09-10" />
+  <meta property="article:modified_time" content="2026-09-10" />
+  <meta property="article:author" content="https://abdullahalfahim.bd/" />
+  <meta property="article:section" content="App development" />
+  <meta property="article:tag" content="App Development" />
+  <meta property="article:tag" content="Offline-First" />
+  <meta property="article:tag" content="Privacy" />
+  <meta property="article:tag" content="Bangla" />
+  <meta property="article:tag" content="Flutter" />
+  <meta property="article:tag" content="Kotlin" />
+  <meta name="keywords" content="App Development, Offline-First, Privacy, Bangla, Flutter, Kotlin" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://abdullahalfahim.bd/blog/offline-first-apps-bangladesh/#article", "headline": "Building Offline-First Apps for Bangladesh", "name": "Building Offline-First Apps for Bangladesh", "description": "Why my apps work without the internet, keep data on the phone and speak Bangla first, and the design and engineering choices that follow.", "url": "https://abdullahalfahim.bd/blog/offline-first-apps-bangladesh/", "datePublished": "2026-09-10", "dateModified": "2026-09-10", "image": {"@type": "ImageObject", "url": "https://abdullahalfahim.bd/blog/media/covers/offline-first-apps-bangladesh.jpg", "width": 1600, "height": 900}, "inLanguage": "en", "articleSection": "App development", "author": {"@type": "Person", "@id": "https://abdullahalfahim.bd/#person", "name": "Abdullah Al Fahim", "alternateName": ["Fahim Rifat", "Abdullah Al Faahim", "Fahim"], "url": "https://abdullahalfahim.bd/", "sameAs": ["https://behance.net/hire-fahim", "https://dribbble.com/hire-fahim", "https://linkedin.com/in/abdullah-al-fahim", "https://github.com/abdullah-al-faahim"]}, "publisher": {"@type": "Person", "@id": "https://abdullahalfahim.bd/#person", "name": "Abdullah Al Fahim", "alternateName": ["Fahim Rifat", "Abdullah Al Faahim", "Fahim"], "url": "https://abdullahalfahim.bd/", "sameAs": ["https://behance.net/hire-fahim", "https://dribbble.com/hire-fahim", "https://linkedin.com/in/abdullah-al-fahim", "https://github.com/abdullah-al-faahim"]}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://abdullahalfahim.bd/blog/offline-first-apps-bangladesh/"}, "isPartOf": {"@type": "Blog", "@id": "https://abdullahalfahim.bd/blog/#blog", "name": "Abdullah Al Fahim · Blog"}, "about": {"@type": "Thing", "name": "App development", "url": "https://abdullahalfahim.bd/blog/topic/apps/"}, "keywords": ["App Development", "Offline-First", "Privacy", "Bangla", "Flutter", "Kotlin"], "wordCount": 1223, "timeRequired": "PT6M", "isAccessibleForFree": true, "copyrightHolder": {"@type": "Person", "@id": "https://abdullahalfahim.bd/#person", "name": "Abdullah Al Fahim", "alternateName": ["Fahim Rifat", "Abdullah Al Faahim", "Fahim"], "url": "https://abdullahalfahim.bd/", "sameAs": ["https://behance.net/hire-fahim", "https://dribbble.com/hire-fahim", "https://linkedin.com/in/abdullah-al-fahim", "https://github.com/abdullah-al-faahim"]}, "copyrightYear": 2026}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abdullahalfahim.bd/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://abdullahalfahim.bd/blog/"}, {"@type": "ListItem", "position": 3, "name": "App development", "item": "https://abdullahalfahim.bd/blog/topic/apps/"}, {"@type": "ListItem", "position": 4, "name": "Building Offline-First Apps for Bangladesh", "item": "https://abdullahalfahim.bd/blog/offline-first-apps-bangladesh/"}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="Abdullah Al Fahim · Blog" href="/blog/feed.xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg?v=g" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/assets/fonts/sora.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="/showcase/showcase.css?v=7a00deef" />
+  <link rel="stylesheet" href="/blog/blog.css?v=b1a3801b" />
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+</head>
+<body>
+  <!-- generated by tools/build_blog.py -->
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="read-bar" aria-hidden="true"><i></i></div>
+  <header class="top">
+    <nav class="wrap" aria-label="Main">
+      <a class="logo" href="/">Abdullah Al <span>Fahim</span></a>
+      <ul class="links" id="links">
+        <li><a href="/">Home</a></li>
+        <li class="has-sub">
+          <a href="/#about">About</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="aboutSub" aria-label="Show more About links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+          <ul class="sub" id="aboutSub">
+            <li><a href="/about/">About me</a></li>
+            <li><a href="/cv/Abdullah%20Al%20Fahim_CV.pdf" target="_blank" rel="noopener" data-cv>My CV</a></li>
+            <li><a href="/#experience">Experience</a></li>
+            <li><a href="/#recognition">Recognition</a></li>
+            <li><a href="/wall-of-fame/">Wall of Fame</a></li>
+            <li><a href="/#services">Services</a></li>
+            <li><a href="/media-kit/">Media Kit</a></li>
+          </ul>
+        </li>
+        <li><a href="/utopia/">Studio</a></li>
+        <li class="has-sub mega">
+          <a href="/apps/">Apps</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="appsSub" aria-label="Show more Apps links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+          <ul class="sub mega-sub" id="appsSub">
+            <li class="mg"><span class="mg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="scale(.09375)" fill="currentColor" stroke-width="4"><path d="M39.55 142.63A95.93 95.93 0 0 0 32 180A8 8 0 0 0 40 188H216A8 8 0 0 0 224 180A96.07 96.07 0 0 0 180.7 99.72L194.86 76.12A8 8 0 0 0 183.24 65.57A8 8 0 0 0 181.14 67.88L166.62 92.09A96.02 96.02 0 0 0 89.38 92.09L74.86 67.88A8 8 0 0 0 60.09 73.18A8 8 0 0 0 61.14 76.12L75.3 99.72A96.19 96.19 0 0 0 39.55 142.63ZM87.24 118.43A8 8 0 0 0 98.86 107.88L97.57 105.74Q111.6 100 128 100Q144.4 100 158.43 105.74L157.14 107.88A8 8 0 0 0 168.76 118.43A8 8 0 0 0 170.86 116.12L172.51 113.36A85.33 85.33 0 0 1 184.57 123.43Q205.12 143.98 207.65 172H48.35Q50.88 143.98 71.43 123.43A85.29 85.29 0 0 1 83.49 113.36L85.14 116.12A8 8 0 0 0 87.24 118.43ZM92 137.5C86.2 137.5 81.5 142.2 81.5 148C81.5 153.8 86.2 158.5 92 158.5C97.8 158.5 102.5 153.8 102.5 148C102.5 142.2 97.8 137.5 92 137.5ZM164 137.5C158.2 137.5 153.5 142.2 153.5 148C153.5 153.8 158.2 158.5 164 158.5C169.8 158.5 174.5 153.8 174.5 148C174.5 142.2 169.8 137.5 164 137.5Z"/></g></svg>Android apps<small>7</small></span><ul><li><a href="/apps/reelforge/">ReelForge</a></li><li><a href="/apps/taka/">Taka · টাকা</a></li><li><a href="/apps/alljobs-reimagined/">Alljobs Reimagined</a></li><li><a href="/apps/taskbell/">TaskBell</a></li><li><a href="/apps/zakat-calculator/">Zakat Calculator</a></li><li><a href="/apps/battery-saver/">Battery Saver</a></li><li><a href="/apps/flip-clock-for-android/">Flip Clock for Android</a></li></ul></li>
+            <li class="mg"><span class="mg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="scale(.09375)" fill="currentColor" stroke-width="4"><path d="M109.27 46.48L38.92 56.07A8 8 0 0 0 32 64V192A8 8 0 0 0 38.92 199.93L109.27 209.52A8.01 8.01 0 0 0 112.62 209.98L214.92 223.93A8 8 0 0 0 224 216V40A8 8 0 0 0 214.92 32.07L112.62 46.02A8 8 0 0 0 109.27 46.48ZM208 49.16V120H120V61.16L208 49.16ZM48 120V70.98L104 63.35V120H48ZM48 185.02V136H104V192.65L48 185.02ZM208 136V206.84L120 194.84V136H208Z"/></g></svg>Windows software<small>3</small></span><ul><li><a href="/apps/photo-viewer/">Photo Viewer</a></li><li><a href="/apps/quickview/">QuickView</a></li><li><a href="/apps/filexp/">FileXP</a></li></ul></li>
+            <li class="mg"><span class="mg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="scale(.09375)" fill="currentColor" stroke-width="4"><path d="M32 63V193A24 24 0 0 0 56 217H200A24 24 0 0 0 224 193V63A24 24 0 0 0 200 39H56A24 24 0 0 0 32 63ZM48 63A8 8 0 0 1 56 55H200A8 8 0 0 1 208 63V98H48V63ZM100.34 71.34A8 8 0 0 0 106 85H187A8 8 0 0 0 190.06 69.61A8 8 0 0 0 187 69H106A8 8 0 0 0 100.34 71.34ZM69 84.5C73.14 84.5 76.5 81.14 76.5 77C76.5 72.86 73.14 69.5 69 69.5C64.86 69.5 61.5 72.86 61.5 77C61.5 81.14 64.86 84.5 69 84.5ZM208 193A8 8 0 0 1 200 201H56A8 8 0 0 1 48 193V114H208V193Z"/></g></svg>Web apps<small>2</small></span><ul><li><a href="/web-apps/flip-clock/">Flip Clock</a></li><li><a href="/gatepass/">Gatepass</a></li></ul></li>
+            <li class="mg"><span class="mg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="scale(.09375)" fill="currentColor" stroke-width="4"><path d="M28.04 127.2L24.03 167.34Q22.75 182.72 32.34 193.1A30.84 30.84 0 0 0 55 203A32 32 0 0 0 77.66 193.66L99.31 172H156.69L178.34 193.66A32.04 32.04 0 0 0 201 203A30.82 30.82 0 0 0 223.66 193.1Q233.25 182.72 231.96 167.2L227.96 127.2A7.99 7.99 0 0 0 227.94 127.01Q220.06 64 172 64H84Q35.94 64 28.06 127.01A8 8 0 0 0 28.04 127.2ZM200.1 92.8Q209.01 104.68 212.05 128.9L216.04 168.8Q216.72 177.03 211.91 182.25A14.84 14.84 0 0 1 201 187A16 16 0 0 1 189.66 182.34L165.66 158.34A8 8 0 0 0 160 156H96A8 8 0 0 0 90.34 158.34L66.34 182.34A16.04 16.04 0 0 1 55 187A14.82 14.82 0 0 1 44.09 182.25Q39.28 177.03 39.97 168.66L43.95 128.9Q46.99 104.68 55.9 92.8Q65.5 80 84 80H172Q190.5 80 200.1 92.8ZM103.06 127.39A8 8 0 0 0 100 112H92V104A8 8 0 0 0 76.61 100.94A8 8 0 0 0 76 104V112H68A8 8 0 0 0 64.94 127.39A8 8 0 0 0 68 128H76V136A8 8 0 0 0 91.39 139.06A8 8 0 0 0 92 136V128H100A8 8 0 0 0 103.06 127.39ZM164 103C159.03 103 155 107.03 155 112C155 116.97 159.03 121 164 121C168.97 121 173 116.97 173 112C173 107.03 168.97 103 164 103ZM188 127C183.03 127 179 131.03 179 136C179 140.97 183.03 145 188 145C192.97 145 197 140.97 197 136C197 131.03 192.97 127 188 127Z"/></g></svg>Games<small>3</small></span><ul><li><a href="/games/oxford-3000/">Oxford 3000™</a></li><li><a href="/games/sudoku/">Sudoku</a></li><li><a href="/games/wordsearch/">Word Search</a></li><li><a href="/games/">All games</a></li></ul></li>
+          </ul>
+        </li>
+        <li><a href="/events/">Events</a></li>
+        <li class="has-sub mega">
+          <a href="/blog/" aria-current="true">Blog</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="blogSub" aria-label="Show more Blog links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+          <ul class="sub mega-sub" id="blogSub">
+            <li class="mg"><span class="mg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="scale(.09375)" fill="currentColor" stroke-width="4"><path d="M56.55 199.99A8 8 0 0 0 62.96 186.67Q40.55 161.61 40.55 128Q40.55 94.39 62.96 69.33A8 8 0 0 0 53.53 56.79A8 8 0 0 0 51.04 58.67Q24.55 88.28 24.55 128Q24.55 167.72 51.04 197.33A8 8 0 0 0 56.55 199.99ZM199.45 56.01A8 8 0 0 0 193.04 69.33Q215.45 94.39 215.45 128Q215.45 161.61 193.04 186.67A8 8 0 0 0 202.47 199.21A8 8 0 0 0 204.96 197.33Q231.45 167.72 231.45 128Q231.45 88.28 204.96 58.67A8 8 0 0 0 199.45 56.01ZM85.49 172.98A8 8 0 0 0 92.01 159.71A48 48 0 0 1 92.01 96.29A8 8 0 0 0 82.47 83.82A8 8 0 0 0 79.99 85.71A64 64 0 0 0 79.99 170.29A8 8 0 0 0 85.49 172.98ZM170.51 83.02A8 8 0 0 0 163.99 96.29A48 48 0 0 1 163.99 159.71A8 8 0 0 0 173.53 172.18A8 8 0 0 0 176.01 170.29A64 64 0 0 0 176.01 85.71A8 8 0 0 0 170.51 83.02ZM128 154A26 26 0 1 0 109.62 146.38A26 26 0 0 0 128 154ZM128 118A10 10 0 1 1 120.93 120.93A10 10 0 0 1 128 118Z"/></g></svg>Technology<small>3</small></span><ul><li><a href="/blog/topic/broadcast/">Broadcast technology</a></li><li><a href="/blog/topic/apps/">App development</a></li><li><a href="/blog/topic/ai/">AI for design</a></li></ul></li>
+            <li class="mg"><span class="mg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="scale(.09375)" fill="currentColor" stroke-width="4"><path d="M88 48V80A16.42 16.42 0 0 0 88.67 84.74L60.96 136.21A8 8 0 0 0 61.72 144.96L121.72 220.96A8 8 0 0 0 134.28 220.96L194.28 144.96A8 8 0 0 0 195.04 136.21L167.33 84.74A16.44 16.44 0 0 0 168 80V48A16 16 0 0 0 152 32H104A16 16 0 0 0 88 48ZM152 48V80H104V48H152ZM178.47 139.17L128 203.09L77.53 139.17L100.78 96H155.22L178.47 139.17ZM128 142.5C133.8 142.5 138.5 137.8 138.5 132C138.5 126.2 133.8 121.5 128 121.5C122.2 121.5 117.5 126.2 117.5 132C117.5 137.8 122.2 142.5 128 142.5ZM133.66 146.34A8 8 0 0 0 120 152V180A8 8 0 0 0 135.39 183.06A8 8 0 0 0 136 180V152A8 8 0 0 0 133.66 146.34Z"/></g></svg>Design<small>4</small></span><ul><li><a href="/blog/topic/brand/">Brand identity</a></li><li><a href="/blog/topic/design-systems/">Design systems</a></li><li><a href="/blog/topic/research/">Design theory &amp; research</a></li><li><a href="/blog/topic/color/">Colour &amp; print</a></li></ul></li>
+            <li class="mg"><span class="mg-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="scale(.09375)" fill="currentColor" stroke-width="4"><path d="M142.22 56.15A8 8 0 0 0 154.2 64.81A23.35 23.35 0 1 1 165.37 108.01A8 8 0 0 0 161.6 123.24A8 8 0 0 0 164.63 123.99A39.35 39.35 0 1 0 145.8 51.19A8 8 0 0 0 142.22 56.15ZM98.14 143.99Q64.93 143.82 45.91 157.85Q24 174.02 24 206A8 8 0 0 0 39.39 209.06A8 8 0 0 0 40 206Q40 182.1 55.41 170.73Q70.39 159.68 98.91 160A7.96 7.96 0 0 0 99.09 160Q127.06 159.68 141.85 170.7Q157.14 182.1 157 205.95A8 8 0 0 0 172.37 209.1A8 8 0 0 0 173 206.05Q173.18 174.11 151.42 157.88Q132.57 143.82 99.87 143.99A43 43 0 0 0 142 101A43 43 0 1 0 68.59 131.41A42.83 42.83 0 0 0 98.14 143.99ZM99 74A27 27 0 1 1 79.91 81.91A27 27 0 0 1 99 74ZM176.14 137.65A8 8 0 0 0 179.95 151.93Q197.29 154.23 206.46 165.89Q216 178.02 216 199A8 8 0 0 0 231.39 202.06A8 8 0 0 0 232 199Q232 172.48 219.04 156Q205.85 139.23 182.05 136.07A8 8 0 0 0 176.14 137.65Z"/></g></svg>People &amp; projects<small>3</small></span><ul><li><a href="/blog/topic/leadership/">Leadership</a></li><li><a href="/blog/topic/work-life/">Work &amp; life</a></li><li><a href="/blog/topic/case-studies/">Case studies</a></li></ul></li>
+          </ul>
+        </li>
+        <li class="m-book"><a href="/#book">Book a Meeting</a></li>
+      </ul>
+      <button class="icon-btn menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
+      <a class="btn btn-lime hire" href="/#book">Book a Meeting</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="post">
+      <header class="post-head wrap">
+        <a class="crumb" href="/blog/">&#8592; All posts</a>
+        <a class="pc-cat" href="/blog/topic/apps/">App development</a>
+        <h1>Building Offline-First Apps for Bangladesh</h1>
+        <p class="post-excerpt">Why my apps work without the internet, keep data on the phone and speak Bangla first, and the design and engineering choices that follow.</p>
+        <div class="byline">
+          <img src="/assets/img/avatar.webp" alt="" width="44" height="44" />
+          <div><b>Abdullah Al Fahim</b><span><time datetime="2026-09-10">10 Sep 2026</time> &#183; 6 min read<span class="reads" data-reads="/blog/offline-first-apps-bangladesh/" hidden></span></span></div>
+        </div>
+      </header>
+      <div class="wrap"><figure class="post-cover"><img src="/blog/media/covers/offline-first-apps-bangladesh.jpg" alt="A phone outline with a crossed-out cloud above it and a small local database below." width="1600" height="900" fetchpriority="high" decoding="async" /></figure></div>
+      <div class="post-layout wrap">
+        <aside class="post-toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#why-offline-first">Why offline-first</a></li><li><a href="#privacy-as-a-feature-not-a-policy-page">Privacy as a feature, not a policy page</a></li><li><a href="#designing-for-bangla-first">Designing for Bangla first</a></li><li><a href="#building-for-the-local-context">Building for the local context</a></li><li><a href="#the-engineering-choices-that-follow">The engineering choices that follow</a></li><li><a href="#the-tools">The tools</a></li><li><a href="#what-id-tell-someone-starting-out">What I’d tell someone starting out</a></li><li><a href="#summary">Summary</a></li></ol></aside>
+        <div class="prose">
+<p>Every app I&rsquo;ve released has the same three rules: it works without the internet, the user&rsquo;s data stays on their phone, and it treats Bangla as a first-class language rather than a translation added at the end.</p>
+<p>None of these rules came from a design principle I read somewhere. They came from watching how people around me actually use their phones. This post explains why I build this way and what it changes in the design and the code, using two of my apps as examples: <strong>Taka</strong>, a personal finance manager, and <strong>TaskBell</strong>, a task manager with alarm reminders.</p>
+<figure class="fig"><img loading="lazy" decoding="async" alt="A hand holding a smartphone." src="/blog/media/photos/offline-first-apps-bangladesh.webp" /><figcaption>Apps for Bangladesh should work well on any phone and any connection.</figcaption></figure>
+<p class="credit">Photo: <a href="https://stocksnap.io/photo/iphone-smartphone-ODN23L0AC9">Iphone Smartphone</a> by <a href="https://stocksnap.io/author/16808">Adrianna Calvo</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, via StockSnap.</p>
+
+<h2 id="why-offline-first">Why offline-first</h2>
+<figure class="fig"><img loading="lazy" decoding="async" alt="Diagram: Online-only vs offline-first." src="/blog/media/design/offline-first-apps-bangladesh-1.svg" /><figcaption>Online-only vs offline-first.</figcaption></figure>
+<p>&ldquo;Offline-first&rdquo; means the app is designed to work fully without a network connection. Syncing or online features, if they exist at all, are extras on top of an app that already works.</p>
+<p>For many users in Bangladesh, that matters for practical reasons:</p>
+<ul>
+<li><strong>Connectivity is uneven.</strong> Mobile data can be slow or patchy outside city centres, inside buildings, or during busy times.</li>
+<li><strong>Data costs money.</strong> People are careful about what eats their data pack.</li>
+<li><strong>Phones are shared and storage is tight.</strong> Many users run budget Android phones with little free space, so a light app that doesn&rsquo;t download content constantly is easier to keep.</li>
+<li><strong>Trust is low for apps that ask for accounts.</strong> A money app that wants your phone number, email and a sign-up before you can record your first expense loses people at the first screen.</li>
+</ul>
+<p>An app that opens instantly, works in a basement and doesn&rsquo;t ask for an account removes all of those problems at once.</p>
+<h2 id="privacy-as-a-feature-not-a-policy-page">Privacy as a feature, not a policy page</h2>
+<p>Both Taka and TaskBell keep data on the device. TaskBell goes further and doesn&rsquo;t request the internet permission at all, which means it physically can&rsquo;t send your tasks anywhere. There&rsquo;s no account, no ads and no analytics.</p>
+<p>This is a design decision as much as an engineering one. When an app records your savings, loans and bKash balance, or your private reminders and contacts, the safest data is data that never leaves the phone. It also makes the app much simpler to build and maintain. There&rsquo;s no server to pay for, no database to secure, and no breach to apologise for.</p>
+<p>The trade-off is that the user becomes responsible for their own backup. So backup has to be easy. In TaskBell, a single backup file is saved to a folder the user chooses, and restoring shows a preview of what&rsquo;s inside before anything is overwritten. In Taka, the same idea applies: the user owns the file and decides where it goes.</p>
+<h2 id="designing-for-bangla-first">Designing for Bangla first</h2>
+<p>Supporting Bangla is not just translating strings. It affects layout, typography and even the words you choose.</p>
+<ul>
+<li><strong>Text length changes.</strong> A button label that fits in English may wrap in Bangla, or the other way round. I design layouts that can grow instead of fixing widths to the English text.</li>
+<li><strong>Script needs room.</strong> Bangla letters have marks above and below the main line, and conjuncts can be tall. Line height that looks fine for English can clip Bangla.</li>
+<li><strong>Numbers matter.</strong> In a finance app, people expect to see Bangla digits (০১২৩…) when they choose Bangla, and amounts in the local grouping style. Taka handles amounts like ৳3,46,064.75 rather than forcing Western grouping.</li>
+<li><strong>Words should be familiar.</strong> Financial terms like DPS, Sanchayapatra and FDR are what people actually say. Using the everyday term is better than a literal translation nobody uses.</li>
+</ul>
+<p>I go deeper into setting Bangla and English together in <a href="/blog/designing-bilingual-brands/">Designing Bilingual Brands</a>.</p>
+<h2 id="building-for-the-local-context">Building for the local context</h2>
+<p>Offline-first also means thinking about what people actually need to track. Taka isn&rsquo;t a generic budgeting app with a Bangladeshi flag on it. It handles cash, bKash, Nagad, bank accounts, DPS, Sanchayapatra, loans given and taken, and insurance, because that&rsquo;s what a household&rsquo;s money really looks like here.</p>
+<p>The lesson generalises: the more specific your app is to the people using it, the less it needs to explain itself.</p>
+<h2 id="the-engineering-choices-that-follow">The engineering choices that follow</h2>
+<p>Once you commit to offline-first, several technical decisions become obvious.</p>
+<p><strong>The local database is the source of truth.</strong> Everything the user sees comes from a database on the device. Screens read from it, actions write to it, and nothing waits on a network request.</p>
+<p><strong>Every write must be safe.</strong> If the phone dies mid-save, the data must still be consistent. That means transactions for anything that touches more than one record, and careful migrations when the database structure changes between versions.</p>
+<p><strong>Migrations need testing.</strong> Users can skip versions. A user going from version 0.2 to 0.9 has to land on the correct database schema without losing anything. I keep migrations small and test upgrades from older versions, not just fresh installs.</p>
+<p><strong>Background work has to respect the OS.</strong> TaskBell&rsquo;s whole purpose is to ring at the right time, so it has to work with Android&rsquo;s alarm and battery rules rather than against them. That deserves its own post: <a href="/blog/reliable-alarms-on-android/">Making Alarms Reliable on Android</a>.</p>
+<p><strong>Updates still need a channel.</strong> Without an app store or a server, users still need to find out about new versions. My apps are distributed as APKs from GitHub Releases, with a simple update check and a release page that explains what changed. TaskBell&rsquo;s site and Taka&rsquo;s site both live on this domain.</p>
+<h2 id="the-tools">The tools</h2>
+<p>I&rsquo;ve used different stacks for different apps. Taka is built with Flutter, which made it practical to design a polished, consistent interface and handle Bangla and English from a single codebase. TaskBell is written in Kotlin as a native Android app, because alarms, notifications and lock-screen behaviour are deeply tied to Android itself, and native code gives the most control over them.</p>
+<p>The choice of framework matters less than the principles. If the app works offline, stores data locally and is built for the language and context of its users, the framework is just the way you get there.</p>
+<h2 id="what-id-tell-someone-starting-out">What I&rsquo;d tell someone starting out</h2>
+<ol>
+<li><strong>Decide early what must work offline.</strong> Usually the answer is &ldquo;everything the user does every day&rdquo;.</li>
+<li><strong>Treat privacy as a product feature.</strong> Fewer permissions and no account are selling points, so say so clearly.</li>
+<li><strong>Design for Bangla from the first sketch,</strong> not after the English version is finished.</li>
+<li><strong>Make backup and restore boring and safe.</strong> If users own their data, they need an easy way to protect it.</li>
+<li><strong>Test on cheap phones.</strong> If it runs well on a budget device, it runs well everywhere.</li>
+</ol>
+<p>Building this way is slower at the start, but it produces apps that people can trust on the first day and keep using for years.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Design apps to work with no signal first.</li>
+<li>Keep data on the device: privacy as a feature.</li>
+<li>Design for Bangla first, not as a translation.</li>
+<li>Respect budget phones, data packs and local habits.</li>
+<li>Keep the engineering simple and the app light.</li>
+</ul>
+<figure class="fig"><img loading="lazy" decoding="async" alt="Cheat sheet: Building Offline-First Apps for Bangladesh." src="/blog/media/design/offline-first-apps-bangladesh-cheat.svg" /><figcaption>Save this cheat sheet.</figcaption></figure>
+        </div>
+        <aside class="post-side">
+          <ul class="post-tags" aria-label="Tags"><li>App Development</li><li>Offline-First</li><li>Privacy</li><li>Bangla</li><li>Flutter</li><li>Kotlin</li></ul>
+          <div class="share">
+            <b>Share</b>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://abdullahalfahim.bd/blog/offline-first-apps-bangladesh/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://twitter.com/intent/tweet?url=https://abdullahalfahim.bd/blog/offline-first-apps-bangladesh/&amp;text=Building Offline-First Apps for Bangladesh" target="_blank" rel="noopener">X</a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://abdullahalfahim.bd/blog/offline-first-apps-bangladesh/" target="_blank" rel="noopener">Facebook</a>
+            <button type="button" class="copy-link" data-url="https://abdullahalfahim.bd/blog/offline-first-apps-bangladesh/">Copy link</button>
+          </div>
+          <div class="resources"><b>Resources</b><a href="/blog/media/social/offline-first-apps-bangladesh.jpg" download="offline-first-apps-bangladesh-thumbnail-portrait.jpg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><span>Thumbnail image (portrait)<small>1080 × 1350 · JPG</small></span></a><a href="/blog/media/og/offline-first-apps-bangladesh.jpg" download="offline-first-apps-bangladesh-thumbnail-landscape.jpg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><span>Thumbnail image (landscape)<small>1200 × 630 · JPG</small></span></a><a href="/blog/media/covers/offline-first-apps-bangladesh.jpg" download="offline-first-apps-bangladesh-cover.jpg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><span>Cover image (landscape)<small>1600 × 900 · JPG</small></span></a></div>
+        </aside>
+      </div>
+      <div class="wrap post-end">
+        <div class="author-card">
+          <img src="/assets/img/avatar.webp" alt="" width="72" height="72" loading="lazy" />
+          <div>
+            <b>Written by Abdullah Al Fahim</b>
+            <p>Broadcast engineer at Channel i, brand and social media designer, and maker of offline-first apps for Bangladesh.</p>
+            <a href="/">See my work <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+          </div>
+        </div>
+        <nav class="post-nav" aria-label="More posts"><a class="prev" href="/blog/design-theory-you-can-use/"><small>Newer</small><b>Design Theory You Can Use Tomorrow: Gestalt, Hierarchy and Simple Research</b></a><a class="next" href="/blog/leading-volunteer-creative-teams/"><small>Older</small><b>Leading Volunteer Creative Teams: What Student Organisations Taught Me</b></a></nav>
+      </div>
+    </article>
+    <section class="more-posts"><div class="wrap"><span class="eyebrow">Keep reading</span><div class="post-grid three"><a class="post-card" href="/blog/reliable-alarms-on-android/" data-cat="apps" data-topic="App development" data-q="making alarms reliable on android: lessons from building taskbell exact alarms, doze, battery savers, reboots and time zones: what it takes for a reminder app to ring at the right second, every time. app development"><span class="pc-im"><img src="/blog/media/covers/reliable-alarms-on-android.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="pc-meta"><span class="pc-cat">App development</span><time datetime="2026-10-18">18 Oct 2026</time></span><b>Making Alarms Reliable on Android: Lessons from Building TaskBell</b><small>Exact alarms, Doze, battery savers, reboots and time zones: what it takes for a reminder app to ring at the right second, every time.</small><span class="pc-read">6 min read<span class="reads" data-reads="/blog/reliable-alarms-on-android/" hidden></span></span></a><a class="post-card" href="/blog/saiful-azam-living-eagle-courage/" data-cat="leadership" data-topic="Leadership" data-q="saiful azam: the quiet courage of bangladesh&#x27;s living eagle a boy from pabna left home as a young teenager, flew for four air forces, lost his wings in 1971 and started again. the story of group captain saiful azam, and what gen z and gen alpha in bangladesh can take from it. leadership"><span class="pc-im"><img src="/blog/media/covers/saiful-azam-living-eagle-courage.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="pc-meta"><span class="pc-cat">Leadership</span><time datetime="2026-12-26">26 Dec 2026</time></span><b>Saiful Azam: The Quiet Courage of Bangladesh&#x27;s Living Eagle</b><small>A boy from Pabna left home as a young teenager, flew for four air forces, lost his wings in 1971 and started again. The story of Group Captain Saiful Azam, and what Gen Z and Gen Alpha in Bangladesh can take from it.</small><span class="pc-read">8 min read<span class="reads" data-reads="/blog/saiful-azam-living-eagle-courage/" hidden></span></span></a><a class="post-card" href="/blog/larger-than-life-meaning/" data-cat="leadership" data-topic="Leadership" data-q="larger than life: what it really means, and why it isn&#x27;t about being big in 1993 people in bangladesh marched to save a man who did not exist. what makes someone, even an invented someone, larger than life? the meaning, the origin, the danger, and the quieter way an ordinary life grows big. leadership"><span class="pc-im"><img src="/blog/media/covers/larger-than-life-meaning.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async" /></span><span class="pc-meta"><span class="pc-cat">Leadership</span><time datetime="2026-12-26">26 Dec 2026</time></span><b>Larger Than Life: What It Really Means, and Why It Isn&#x27;t About Being Big</b><small>In 1993 people in Bangladesh marched to save a man who did not exist. What makes someone, even an invented someone, larger than life? The meaning, the origin, the danger, and the quieter way an ordinary life grows big.</small><span class="pc-read">9 min read<span class="reads" data-reads="/blog/larger-than-life-meaning/" hidden></span></span></a></div></div></section>
+  </main>
+  <section class="deep contact sf-cta" aria-label="Contact">
+      <div class="wrap">
+        <h2>Got a brand, campaign or app <em>coming up?</em></h2>
+        <p class="sub">Send me what you’re making and when you need it, or <a href="/#book">book a call</a>. Email or LinkedIn is the fastest way to reach me.</p>
+        <div class="hero-actions">
+          <a class="btn btn-lime" href="mailto:contact@abdullahalfahim.bd"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#email" /></svg>contact@abdullahalfahim.bd</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/abdullah-al-fahim"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#linkedin" /></svg>Message me on LinkedIn</a>
+          <a class="btn btn-ghost" href="/cv/Abdullah%20Al%20Fahim_CV.pdf" download="Abdullah Al Fahim_CV.pdf"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download CV</a>
+          <a class="btn btn-ghost" href="/cv/Abdullah%20Al%20Fahim_CV.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Preview CV</a>
+        </div>
+        <ul class="socials">
+          <li><a href="https://behance.net/hire-fahim"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#behance" /></svg>Behance</a></li>
+          <li><a href="https://dribbble.com/hire-fahim"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#dribbble" /></svg>Dribbble</a></li>
+          <li><a href="https://linkedin.com/in/abdullah-al-fahim"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#linkedin" /></svg>LinkedIn</a></li>
+          <li><a href="https://github.com/abdullah-al-faahim"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#github" /></svg>GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  <footer class="sf">
+    <div class="wrap">
+      <div class="sf-grid">
+        <div class="sf-brand">
+          <a class="logo" href="/" aria-label="Abdullah Al Fahim, home">Abdullah Al <span>Fahim</span></a>
+          <p class="sf-line">Creative technologist in Dhaka.</p>
+          <p>Broadcast operations engineer at Channel i, brand identity designer and builder of small, useful tools for Bangladesh.</p>
+          <p class="sf-place">Dhaka, Bangladesh</p>
+        </div>
+        <nav class="sf-col" aria-label="What I do">
+          <h2>What I do</h2>
+          <ul>
+          <li><a href="/brand-designer-bangladesh/">Brand design</a></li>
+          <li><a href="/broadcast-engineer-bangladesh/">Broadcast engineering</a></li>
+          <li><a href="/utopia/">Utopia design studio</a></li>
+          <li><a href="/apps/">Apps and web tools</a></li>
+          <li><a href="/#services">All services</a></li>
+          </ul>
+        </nav>
+        <nav class="sf-col" aria-label="See my work">
+          <h2>See my work</h2>
+          <ul>
+          <li><a href="/#designs">Design projects</a></li>
+          <li><a href="/#clients">Clients</a></li>
+          <li><a href="/wall-of-fame/">Wall of Fame</a></li>
+          <li><a href="/shop/">Shop</a></li>
+          <li><a href="/cv/Abdullah%20Al%20Fahim_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+          </ul>
+        </nav>
+        <nav class="sf-col" aria-label="Get to know me">
+          <h2>Get to know me</h2>
+          <ul>
+          <li><a href="/about/">About me</a></li>
+          <li><a href="/#experience">Experience</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/events/">Events</a></li>
+          <li><a href="/media-kit/">Media Kit</a></li>
+          </ul>
+        </nav>
+        <nav class="sf-col" aria-label="Work with me">
+          <h2>Work with me</h2>
+          <ul>
+          <li><a href="/#book">Book a meeting</a></li>
+          <li><a href="/utopia/#quote">Get a quote</a></li>
+          <li><a href="mailto:contact@abdullahalfahim.bd">Email me</a></li>
+          <li><a href="https://linkedin.com/in/abdullah-al-fahim">LinkedIn</a></li>
+          <li><a href="https://github.com/abdullah-al-faahim">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+      <form class="sf-news" data-endpoint="https://script.google.com/macros/s/AKfycbxnNUlZmuTSw_UC-P6NwjmOIrMwaecBCln59KAoylqlQpfQgEdbpkrHbL7eRamW2kcG/exec" novalidate>
+        <div class="sf-news-copy">
+          <h2>Get new posts and app updates</h2>
+          <p>A short email when I publish a new post or release an app. No spam.</p>
+        </div>
+        <div class="sf-news-form">
+          <label class="sf-sr" for="sfEmail">Email address</label>
+          <input id="sfEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required maxlength="120" />
+          <input class="sf-hp" name="company_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn btn-lime" type="submit"><span>Subscribe</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="sf-msg" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="sf-bar">
+        <span>&#169; <span id="year">2026</span> Abdullah Al Fahim (Fahim Rifat)</span>
+        <a class="sf-top" href="#top">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <script src="/blog/blog.js?v=ac01387e" defer></script>
+  <script src="/assets/pull-refresh.js?v=d3171870" defer></script>
+  <script src="/assets/footer.js?v=431fdddf" defer></script>
+  <script data-goatcounter="https://fahim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
