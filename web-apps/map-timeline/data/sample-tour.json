@@ -1,0 +1,16 @@
+[
+ { "name": "Dhaka", "lat": 23.7104, "lon": 90.4074, "day": "2026-01-09" },
+ { "name": "Sreemangal", "lat": 24.3065, "lon": 91.7296, "mode": "train", "day": "2026-01-10" },
+ { "name": "Sylhet", "lat": 24.8987, "lon": 91.8717, "mode": "bus", "day": "2026-01-12" },
+ { "name": "Dhaka", "lat": 23.7104, "lon": 90.4074, "mode": "plane", "day": "2026-01-15" },
+ { "name": "Chattogram", "lat": 22.3384, "lon": 91.8317, "mode": "train", "day": "2026-02-19" },
+ { "name": "Bandarban", "lat": 22.1953, "lon": 92.2195, "mode": "motorbike", "day": "2026-02-20" },
+ { "name": "Cox's Bazar", "lat": 21.4397, "lon": 92.0096, "mode": "bus", "day": "2026-02-22" },
+ { "name": "Saint Martin", "lat": 20.6275, "lon": 92.3225, "mode": "boat", "day": "2026-02-24" },
+ { "name": "Dhaka", "lat": 23.7104, "lon": 90.4074, "mode": "plane", "day": "2026-02-27" },
+ { "name": "Kuakata", "lat": 21.8212, "lon": 90.1198, "mode": "bus", "day": "2026-11-05" },
+ { "name": "Khulna", "lat": 22.8098, "lon": 89.5644, "mode": "car", "day": "2026-11-07" },
+ { "name": "Sundarbans", "lat": 21.9497, "lon": 89.1833, "mode": "boat", "day": "2026-11-08" },
+ { "name": "Rajshahi", "lat": 24.3740, "lon": 88.6011, "mode": "train", "day": "2026-12-03" },
+ { "name": "Dhaka", "lat": 23.7104, "lon": 90.4074, "mode": "car", "day": "2026-12-05" }
+]

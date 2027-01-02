@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Event registration · Abdullah Al Fahim</title>
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://abdullahalfahim.bd/events/" />
+  <link rel="icon" href="/favicon.svg?v=g" type="image/svg+xml" />
+  <link rel="preload" href="/assets/fonts/sora.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="/showcase/showcase.css?v=5631eba4" />
+  <link rel="stylesheet" href="/events/events.css?v=d129dd91" />
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      t = "light";
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+</head>
+<body class="ev-embed-page">
+  <main class="ev-embed-wrap">
+    <div class="ev-pick" hidden>
+      <label for="evPick">Choose an event</label>
+      <select id="evPick"><option value="">Select…</option></select>
+    </div>
+    <p class="ev-none-open">There is no event open for registration right now.</p>
+
+  </main>
+  <script src="/events/events.js?v=7b6861cb" defer></script>
+</body>
+</html>
